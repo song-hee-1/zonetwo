@@ -22,7 +22,7 @@ App Store Connect에 그대로 복사해서 붙여넣을 수 있도록 글자 �
 - **프로모션 텍스트 (170자 제한):**
   `달리는 동안 심박수가 Zone 2 상한을 넘었을 때만 손목을 톡. 복잡한 그래프 없이, Apple Watch에서 가장 가볍게 존2 러닝을 지켜보세요.`
 - **키워드 (100자 제한, 쉼표 구분):**
-  `존2,Zone2,심박수,애플워치,러닝,달리기,진동알림,심박알림,유산소,저강도,마라톤,NRC,스트라바,건강`
+  `존2,Zone2,심박수,워치,러닝,달리기,진동알림,심박알림,유산소,저강도,마라톤,조깅,운동,건강`
 
 - **설명 (Description):**
 ```text
@@ -58,7 +58,7 @@ ZoneTwo는 달리는 동안 심박수가 설정한 Zone 2 상한을 넘었을 �
 - **Promotional Text (170 chars max):**
   `A gentle wrist tap only when your heart rate drifts above Zone 2. Zero clutter, zero nagging low-HR alerts—built for effortless aerobic base running.`
 - **Keywords (100 chars max):**
-  `zone 2,heart rate,apple watch,running,aerobic,maf,haptic,alert,pace,jogging,cardio,strava,nrc,bpm`
+  `zone 2,heart rate,running,aerobic,maf,haptic,alert,pace,jogging,cardio,bpm,watch,workout,endurance`
 
 - **Description:**
 ```text
