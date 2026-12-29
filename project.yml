@@ -1,0 +1,99 @@
+name: Z2Tap
+options:
+  bundleIdPrefix: com.z2tap
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+  defaultConfig: Debug
+
+packages:
+  Z2Core:
+    path: Packages/Z2Core
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: "" # Set locally in Xcode or pass DEVELOPMENT_TEAM=... to xcodebuild
+
+targets:
+  Z2Tap:
+    type: application
+    platform: iOS
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1" # iPhone only (Apple Watch companion — no iPad screenshots needed)
+    sources:
+      - path: Z2Tap
+        excludes:
+          - Z2Tap.storekit
+      - path: Z2Tap/Z2Tap.storekit
+        buildPhase: none
+    dependencies:
+      - package: Z2Core
+      - target: Z2TapWatch
+        embed: true
+    entitlements:
+      path: Z2Tap/Z2Tap.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    info:
+      path: Z2Tap/Info.plist
+      properties:
+        CFBundleDisplayName: ZoneTwo
+        NSHealthShareUsageDescription: "Reads your age, resting heart rate, and running workouts to calculate your Zone 2 heart rate limit and weekly Zone 2 time."
+        NSHealthUpdateUsageDescription: "Saves your Zone 2 running workouts to Apple Health so they sync with Apple Fitness and Strava."
+        UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations:
+          - en
+          - ko
+
+  Z2TapWatch:
+    type: application
+    platform: watchOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.z2tap.Z2Tap.watchkitapp
+    sources:
+      - path: Z2TapWatch
+    dependencies:
+      - package: Z2Core
+    entitlements:
+      path: Z2TapWatch/Z2TapWatch.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    info:
+      path: Z2TapWatch/Info.plist
+      properties:
+        CFBundleDisplayName: ZoneTwo
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.z2tap.Z2Tap
+        UIBackgroundModes:
+          - workout-processing
+          - audio
+        NSHealthShareUsageDescription: "Reads your live heart rate during runs to alert you when you exceed your Zone 2 limit."
+        NSHealthUpdateUsageDescription: "Records your Zone 2 run in Apple Health unless Alert Only mode is enabled."
+        NSLocationWhenInUseUsageDescription: "Tracks your running route and distance when recording workouts."
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations:
+          - en
+          - ko
+
+schemes:
+  Z2Tap:
+    build:
+      targets:
+        Z2Tap: all
+    run:
+      storeKitConfiguration: Z2Tap/Z2Tap.storekit
+  Z2TapWatch:
+    build:
+      targets:
+        Z2TapWatch: all

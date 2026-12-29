@@ -1,0 +1,91 @@
+/* Tabs */
+"tab.home" = "홈";
+"tab.settings" = "설정";
+
+/* Home */
+"home.title.week" = "이번 주";
+"home.title.all" = "전체 누적";
+"period.week" = "주";
+"period.month" = "월";
+"period.all" = "전체";
+"home.zone2_total" = "Zone 2 누적";
+"home.weekly_goal_fmt" = "주간 목표 %d분";
+"home.goal_remaining_fmt" = "%d분 남음";
+"home.goal_reached" = "목표 달성";
+"home.runs_count_fmt" = "총 %d회 러닝";
+"home.avg_ratio_fmt" = "평균 %d%%";
+"home.recent_runs" = "최근 러닝";
+"home.zone2_ratio" = "Zone 2 비율";
+"home.empty_runs" = "Apple 건강에 기록된 러닝이 여기에 표시됩니다.";
+"unit.min" = "분";
+"unit.hour" = "시간";
+"unit.sec_fmt" = "%d초";
+"date.today" = "오늘";
+
+/* Zone Guide Sheet */
+"guide.title" = "Zone 2 러닝이란?";
+"guide.desc" = "심박수 5단계 중 2단계로, 옆 사람과 대화할 수 있을 만큼 숨이 편안한 유산소 구간입니다.";
+"guide.zone1" = "가벼운 걷기 · 회복";
+"guide.zone2" = "대화 가능한 조깅";
+"guide.zone3" = "숨이 살짝 참";
+"guide.zone4" = "빠른 페이스";
+"guide.zone5" = "전력질주";
+
+/* Weekly Goal Sheet */
+"goal.title" = "주간 목표";
+"goal.preset_fmt" = "%d분";
+"common.done" = "완료";
+"common.apply" = "적용";
+"common.off" = "끄기";
+
+/* Run Detail Sheet */
+"run.sub_fmt" = "총 %d분 · 평균 %d BPM";
+"run.outside_fmt" = "Zone 2 외 %d%%";
+"run.max_fmt" = "최대 %d BPM";
+
+/* Settings */
+"settings.title" = "설정";
+"settings.ceiling_title" = "Zone 2 상한";
+"settings.bpm_unit" = "BPM 이하";
+"settings.reset_auto" = "자동 복원";
+"settings.source.manual" = "직접 설정됨";
+"settings.source.age_0" = "20대 평균 적용됨";
+"settings.source.age_1" = "30대 평균 적용됨";
+"settings.source.age_2" = "40대 평균 적용됨";
+"settings.source.age_3" = "50대 이상 평균 적용됨";
+"settings.haptic_title" = "진동 알림";
+"settings.haptic_sub" = "상한 초과 시 손목 햅틱";
+"haptic.medium" = "보통";
+"haptic.strong" = "강하게";
+"haptic.off" = "끄기";
+"settings.voice_title" = "음성 안내";
+"settings.voice_sub" = "음악을 끊지 않고 볼륨만 낮춤";
+"settings.repeat_title" = "반복 알림";
+"settings.repeat_sub" = "구간 초과가 계속될 때";
+"settings.alert_only_title" = "알림만 받기";
+"settings.alert_only_sub" = "NRC 등 다른 앱과 함께 뛸 때";
+
+/* Support & Tip Jar */
+"support.review" = "앱스토어 리뷰 남기기";
+"support.feedback" = "기능 제안 · 문의하기";
+"support.tip" = "개발자 응원하기";
+"settings.legal_foot" = "개인정보처리방침 · v1.0.0";
+"tip.title" = "개발자 응원하기";
+"tip.desc" = "광고 없는 무료 앱으로 운영하고 있어요. 러닝에 도움이 되셨다면 가볍게 응원해 주세요.";
+"tip.item.espresso" = "☕️ 아메리카노 한 잔";
+"tip.item.latte" = "🥛 라떼 한 잔";
+"tip.item.treat" = "🥐 러닝 후 간식";
+"tip.price.espresso" = "₩2,200";
+"tip.price.latte" = "₩4,400";
+"tip.price.treat" = "₩6,600";
+"tip.thanks_fmt" = "%@ 응원 감사합니다! 더 좋은 앱으로 보답할게요.";
+
+/* Age Sheet */
+"age.sheet.title" = "Zone 2 심박수란?";
+"age.sheet.desc" = "심박수 5단계 중 2단계로, 숨이 차지 않고 대화할 수 있는 유산소 구간입니다. 건강 기록이 없다면 연령대를 눌러 바로 적용해 보세요.";
+"age.group.0" = "20대";
+"age.group.1" = "30대";
+"age.group.2" = "40대";
+"age.group.3" = "50대 이상";
+"age.bpm_fmt" = "%d BPM 이하";
+"age.sheet.note" = "※ 카르보넨 70% 상한 기준. 느리게 뛰는 건 자연스러우므로 상한선만 넘지 않게 알려드립니다. 더운 날엔 3~5 BPM 올려 조절해 보세요.";

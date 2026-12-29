@@ -1,0 +1,154 @@
+import SwiftUI
+import Z2Core
+
+struct ZoneGuideSheet: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Space.md) {
+            SheetHeader(titleKey: "guide.title") { dismiss() }
+            Text("guide.desc").font(.system(size: 13)).foregroundStyle(DS.Color.ink2)
+
+            VStack(spacing: 6) {
+                ForEach(HeartRateZone.allCases) { zone in
+                    let isTarget = zone == .zone2
+                    HStack {
+                        HStack(spacing: DS.Space.sm) {
+                            Capsule().fill(DS.Color.forZone(zone)).frame(width: 6, height: 16)
+                            Text(zone.displayName).font(.system(size: 13, weight: isTarget ? .bold : .medium))
+                            Text(zone.percentageLabel)
+                                .font(.system(size: 11.5, weight: isTarget ? .semibold : .regular).monospacedDigit())
+                                .foregroundStyle(isTarget ? DS.Color.zone2iOS : DS.Color.ink3)
+                        }
+                        Spacer()
+                        Text(LocalizedStringKey("guide.zone\(zone.rawValue)"))
+                            .font(.system(size: 12.5, weight: isTarget ? .bold : .regular))
+                            .foregroundStyle(isTarget ? DS.Color.ink1 : DS.Color.ink2)
+                    }
+                    .padding(.horizontal, DS.Space.md).padding(.vertical, 9)
+                    .background(isTarget ? DS.Color.zone2iOS.opacity(0.11) : DS.Color.canvas)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                }
+            }
+            Spacer()
+        }
+        .padding(DS.Space.xl)
+    }
+}
+
+struct WeeklyGoalSheet: View {
+    @Binding var goalMinutes: Int
+    @Environment(\.dismiss) private var dismiss
+    private let presets = [90, 120, 150, 180]
+
+    var body: some View {
+        VStack(spacing: DS.Space.lg) {
+            SheetHeader(titleKey: "goal.title", muted: true) { dismiss() }
+
+            HeroStepperControl(
+                valueText: "\(goalMinutes)",
+                unitKey: "unit.min",
+                onDecrement: { goalMinutes = Z2Settings.clampWeeklyGoal(goalMinutes - 10) },
+                onIncrement: { goalMinutes = Z2Settings.clampWeeklyGoal(goalMinutes + 10) }
+            )
+
+            HStack(spacing: DS.Space.xs) {
+                ForEach(presets, id: \.self) { preset in
+                    let active = goalMinutes == preset
+                    Button { goalMinutes = preset } label: {
+                        Text(String(format: NSLocalizedString("goal.preset_fmt", comment: ""), preset))
+                            .font(.system(size: 12.5, weight: active ? .bold : .semibold).monospacedDigit())
+                            .foregroundStyle(active ? DS.Color.ink1 : DS.Color.ink3)
+                            .frame(maxWidth: .infinity).padding(.vertical, DS.Space.sm)
+                            .background(active ? DS.Color.surface : Color.clear)
+                            .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(DS.Space.xs).background(DS.Color.canvas)
+            .clipShape(RoundedRectangle(cornerRadius: DS.Radius.control, style: .continuous))
+
+            Button { dismiss() } label: {
+                Text("common.done").font(DS.Typography.body).foregroundStyle(.white)
+                    .frame(maxWidth: .infinity).frame(height: 44)
+                    .background(DS.Color.ink1)
+                    .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(DS.Space.xl)
+    }
+}
+
+struct RunDetailSheet: View {
+    let summary: WorkoutZoneSummary
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Space.md) {
+            HStack {
+                Text(formattedTitle).font(DS.Typography.sheetTitle)
+                Spacer()
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark.circle.fill").font(.system(size: 22)).foregroundStyle(Color(.systemGray3))
+                }
+                .buttonStyle(.plain)
+            }
+
+            Text(String(format: NSLocalizedString("run.sub_fmt", comment: ""), Int(summary.durationSeconds / 60), Int(summary.averageBPM.rounded())))
+                .font(DS.Typography.caption).foregroundStyle(DS.Color.ink3)
+
+            ZoneStackedBar(summary: summary, height: 12)
+
+            VStack(spacing: 0) {
+                ForEach(HeartRateZone.allCases) { zone in
+                    let isTarget = zone == .zone2
+                    HStack {
+                        HStack(spacing: DS.Space.sm) {
+                            Circle().fill(DS.Color.forZone(zone)).frame(width: 7, height: 7)
+                            Text(zone.displayName).font(.system(size: 13, weight: isTarget ? .bold : .medium)).foregroundStyle(isTarget ? DS.Color.ink1 : DS.Color.ink2)
+                            Text(zone.percentageLabel).font(.system(size: 11.5).monospacedDigit()).foregroundStyle(isTarget ? DS.Color.zone2iOS : DS.Color.ink3)
+                        }
+                        Spacer()
+                        Text("\(formatMMSS(summary.seconds(for: zone))) · \(summary.percentage(for: zone))%")
+                            .font(.system(size: 12.5, weight: isTarget ? .heavy : .semibold).monospacedDigit())
+                            .foregroundStyle(isTarget ? DS.Color.zone2iOS : DS.Color.ink2)
+                    }
+                    .padding(.vertical, 9)
+                    if zone != .zone5 { Divider().overlay(DS.Color.hairline) }
+                }
+            }
+            .padding(.horizontal, DS.Space.md).background(DS.Color.canvas)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+            HStack {
+                Text(String(format: NSLocalizedString("run.outside_fmt", comment: ""), summary.outsideZone2Percent))
+                    .font(.system(size: 12)).foregroundStyle(DS.Color.ink2)
+                Spacer()
+                Text(String(format: NSLocalizedString("run.max_fmt", comment: ""), Int(summary.maxBPM.rounded())))
+                    .font(.system(size: 12, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.ink1)
+            }
+            .padding(.horizontal, DS.Space.md).padding(.vertical, 10)
+            .background(DS.Color.canvas).clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+
+            Spacer()
+        }
+        .padding(DS.Space.xl)
+    }
+
+    private var formattedTitle: String {
+        let usesMetric = Locale.current.measurementSystem == .metric
+        let distValue = Measurement(value: summary.distanceMeters, unit: UnitLength.meters).converted(to: usesMetric ? .kilometers : .miles).value
+        let dist = String(format: usesMetric ? "%.1f km" : "%.1f mi", distValue)
+        let day = Calendar.current.isDateInToday(summary.startDate)
+            ? NSLocalizedString("date.today", comment: "")
+            : DateFormatter.localizedString(from: summary.startDate, dateStyle: .short, timeStyle: .none)
+        return "\(day) · \(dist)"
+    }
+
+    private func formatMMSS(_ seconds: TimeInterval) -> String {
+        let total = Int(seconds.rounded())
+        return String(format: "%d:%02d", total / 60, total % 60)
+    }
+}

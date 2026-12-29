@@ -1,0 +1,186 @@
+import SwiftUI
+import StoreKit
+import Z2Core
+
+struct SettingsView: View {
+    @EnvironmentObject private var store: AppStore
+    @Environment(\.requestReview) private var requestReview
+    @Environment(\.openURL) private var openURL
+
+    @State private var showAgeSheet = false
+    @State private var showTipSheet = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Space.md) {
+                Text("settings.title")
+                    .font(DS.Typography.pageTitle)
+                    .tracking(-0.8)
+                    .foregroundStyle(DS.Color.ink1)
+                    .padding(.top, DS.Space.sm)
+
+                ceilingCard
+                alertOptionsCard
+                supportCard
+
+                Button {
+                    if let url = privacyPolicyURL { openURL(url) }
+                } label: {
+                    Text("settings.legal_foot")
+                        .font(.system(size: 11))
+                        .foregroundStyle(DS.Color.ink3)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, DS.Space.lg)
+            .padding(.bottom, DS.Space.xxl)
+        }
+        .background(DS.Color.canvas.ignoresSafeArea())
+        .sheet(isPresented: $showAgeSheet) {
+            AgeCeilingSheet { store.applyAgePreset($0) }
+                .presentationDetents([.medium])
+                .presentationCornerRadius(DS.Radius.sheet)
+        }
+        .sheet(isPresented: $showTipSheet) {
+            TipJarSheet(tipJar: store.tipJar)
+                .presentationDetents([.height(360)])
+                .presentationCornerRadius(DS.Radius.sheet)
+        }
+    }
+
+    private var ceilingCard: some View {
+        VStack(alignment: .leading, spacing: DS.Space.sm) {
+            HStack {
+                Text("settings.ceiling_title").font(DS.Typography.caption).foregroundStyle(DS.Color.ink3)
+                Spacer()
+                Button { showAgeSheet = true } label: {
+                    Image(systemName: "info.circle").font(.system(size: 15, weight: .medium)).foregroundStyle(DS.Color.ink3)
+                }
+                .buttonStyle(.plain)
+            }
+
+            HeroStepperControl(
+                valueText: "\(store.settings.ceilingBPM)",
+                unitKey: "settings.bpm_unit",
+                onDecrement: { store.adjustCeiling(by: -1) },
+                onIncrement: { store.adjustCeiling(by: 1) }
+            )
+
+            if store.settings.ceilingSource != .autoHealth {
+                HStack {
+                    Text(customSourceText).font(.system(size: 11.5)).foregroundStyle(DS.Color.ink3)
+                    Spacer()
+                    Button { store.resetToAutoCeiling() } label: {
+                        Text("settings.reset_auto").font(.system(size: 11.5, weight: .bold)).foregroundStyle(DS.Color.zone2iOS)
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.top, 2)
+            }
+        }
+        .padding(DS.Space.lg)
+        .background(DS.Color.surface)
+        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
+    }
+
+    private var alertOptionsCard: some View {
+        VStack(spacing: 0) {
+            chipRow("settings.haptic_title", sub: "settings.haptic_sub", chip: LocalizedStringKey("haptic.\(store.settings.hapticStrength.rawValue)")) {
+                store.updateSettings { $0.hapticStrength = $0.hapticStrength.next() }
+            }
+            Divider().overlay(DS.Color.hairline)
+
+            toggleRow("settings.voice_title", sub: "settings.voice_sub", isOn: Binding(
+                get: { store.settings.voiceCuesEnabled },
+                set: { val in store.updateSettings { $0.voiceCuesEnabled = val } }
+            ))
+            Divider().overlay(DS.Color.hairline)
+
+            chipRow("settings.repeat_title", sub: "settings.repeat_sub", chip: LocalizedStringKey(repeatIntervalText)) {
+                store.updateSettings { $0.repeatInterval = $0.repeatInterval.next() }
+            }
+            Divider().overlay(DS.Color.hairline)
+
+            toggleRow("settings.alert_only_title", sub: "settings.alert_only_sub", isOn: Binding(
+                get: { store.settings.alertOnlyMode },
+                set: { val in store.updateSettings { $0.alertOnlyMode = val } }
+            ))
+        }
+        .padding(.horizontal, DS.Space.lg).padding(.vertical, 6)
+        .background(DS.Color.surface)
+        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
+    }
+
+    private var supportCard: some View {
+        VStack(spacing: 0) {
+            supportRow("support.review") { requestReview() }
+            Divider().overlay(DS.Color.hairline)
+            supportRow("support.feedback") { if let url = feedbackURL { openURL(url) } }
+            Divider().overlay(DS.Color.hairline)
+            supportRow("support.tip") { showTipSheet = true }
+        }
+        .padding(.horizontal, DS.Space.lg).padding(.vertical, 4)
+        .background(DS.Color.surface)
+        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
+    }
+
+    private func chipRow(_ title: LocalizedStringKey, sub: LocalizedStringKey, chip: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(DS.Typography.body)
+                Text(sub).font(.system(size: 11.5)).foregroundStyle(DS.Color.ink3)
+            }
+            Spacer()
+            Button(action: action) {
+                Text(chip).font(.system(size: 12, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.ink1)
+                    .padding(.horizontal, 10).frame(height: 26).background(DS.Color.canvas)
+                    .clipShape(RoundedRectangle(cornerRadius: DS.Radius.chip, style: .continuous))
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.vertical, 10)
+    }
+
+    private func toggleRow(_ title: LocalizedStringKey, sub: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
+        Toggle(isOn: isOn) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(DS.Typography.body)
+                Text(sub).font(.system(size: 11.5)).foregroundStyle(DS.Color.ink3)
+            }
+        }
+        .tint(DS.Color.zone2iOS)
+        .padding(.vertical, 8)
+    }
+
+    private func supportRow(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Text(title).font(DS.Typography.body).foregroundStyle(DS.Color.ink1)
+                Spacer()
+                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color(.systemGray3))
+            }
+            .padding(.vertical, 12).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var customSourceText: String {
+        switch store.settings.ceilingSource {
+        case .autoHealth: return ""
+        case .manual: return NSLocalizedString("settings.source.manual", comment: "")
+        case .agePreset: return NSLocalizedString("settings.source.age_\(store.settings.agePresetIndex ?? 1)", comment: "")
+        }
+    }
+
+    private var repeatIntervalText: String {
+        store.settings.repeatInterval == .off
+            ? NSLocalizedString("common.off", comment: "")
+            : String(format: NSLocalizedString("unit.sec_fmt", comment: ""), store.settings.repeatInterval.rawValue)
+    }
+
+    private var isKorean: Bool { Locale.current.language.languageCode?.identifier == "ko" }
+    private var feedbackURL: URL? { URL(string: "https://song-hee-1.github.io/zonetwo/") }
+    private var privacyPolicyURL: URL? { URL(string: "https://song-hee-1.github.io/zonetwo/privacy.html") }
+}

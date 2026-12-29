@@ -1,0 +1,93 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "A1B2C3D4-Z2TP-4000-9000-000000000001",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "Z2TAP001",
+      "localizations" : [
+        {
+          "description" : "Support ZoneTwo with an espresso.",
+          "displayName" : "Espresso",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "아메리카노 한 잔으로 ZoneTwo를 응원합니다.",
+          "displayName" : "아메리카노 한 잔",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "com.z2tap.tip.small",
+      "referenceName" : "Tip Small (Espresso)",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "3.99",
+      "familyShareable" : false,
+      "internalID" : "Z2TAP002",
+      "localizations" : [
+        {
+          "description" : "Support ZoneTwo with a latte.",
+          "displayName" : "Latte",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "라떼 한 잔으로 ZoneTwo를 응원합니다.",
+          "displayName" : "라떼 한 잔",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "com.z2tap.tip.medium",
+      "referenceName" : "Tip Medium (Latte)",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "6.99",
+      "familyShareable" : false,
+      "internalID" : "Z2TAP003",
+      "localizations" : [
+        {
+          "description" : "Support ZoneTwo with a post-run treat.",
+          "displayName" : "Post-Run Treat",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "러닝 후 간식으로 ZoneTwo를 응원합니다.",
+          "displayName" : "러닝 후 간식",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "com.z2tap.tip.large",
+      "referenceName" : "Tip Large (Post-Run Treat)",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "ko",
+    "_storefront" : "KOR",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

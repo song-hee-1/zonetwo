@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZoneTwo — Privacy Policy / 개인정보처리방침</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --ink1: #111113;
+      --ink2: #52525b;
+      --ink3: #8e8e93;
+      --accent: #18b572;
+      --line: rgba(17, 17, 19, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--ink1);
+      -webkit-font-smoothing: antialiased;
+      padding: 36px 20px 72px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .back {
+      text-decoration: none;
+      color: var(--ink1);
+      font-weight: 800;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .back img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+    .lang-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink1);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .sheet {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 30px 28px;
+      border: 1px solid var(--line);
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+    .updated { font-size: 13px; color: var(--ink3); margin-bottom: 22px; }
+    .badge {
+      display: inline-block;
+      background: rgba(24, 181, 114, 0.12);
+      color: #0e8050;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    h2 { margin: 24px 0 8px; font-size: 16px; font-weight: 800; }
+    p, li { font-size: 14.5px; color: var(--ink2); margin: 0 0 10px; }
+    ul { padding-left: 20px; margin: 0 0 12px; }
+    [data-lang="en"] .ko { display: none; }
+    [data-lang="ko"] .en { display: none; }
+  </style>
+</head>
+<body data-lang="ko">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="./index.html">
+        <img src="./icon.png" alt="ZoneTwo" />
+        <span>ZoneTwo</span>
+      </a>
+      <button class="lang-btn" id="langToggle">English</button>
+    </div>
+
+    <main class="sheet">
+      <!-- Korean -->
+      <div class="ko">
+        <h1>개인정보처리방침</h1>
+        <div class="updated">시행일: 2026년 12월 30일</div>
+        <div class="badge">✓ 외부 서버 전송 없음 · 계정 없음 · 광고/추적 SDK 없음</div>
+
+        <p><strong>ZoneTwo</strong>는 사용자의 개인정보와 건강 데이터를 소중히 여기며, 모든 데이터를 사용자의 기기(iPhone 및 Apple Watch) 안에서만 처리합니다.</p>
+
+        <h2>1. 수집하거나 외부로 전송하는 정보</h2>
+        <p>ZoneTwo은 어떠한 개인식별정보, 건강 데이터, 위치 정보, 사용 분석 데이터도 개발자 서버나 제3자 서버로 수집·전송·저장하지 않습니다. 회원가입이나 로그인이 필요하지 않습니다.</p>
+
+        <h2>2. Apple 건강(HealthKit) 데이터 이용</h2>
+        <ul>
+          <li><strong>읽기 항목:</strong> 생년월일(나이), 안정시 심박수, 실시간 심박수, 달리기 운동 기록</li>
+          <li><strong>쓰기 항목:</strong> 달리기 운동 기록 및 심박수 샘플 (단, 사용자가 '알림만(Alert Only)' 모드를 켠 경우 운동을 저장하지 않습니다)</li>
+          <li><strong>이용 목적:</strong> 사용자의 Zone 2 심박 상한선 계산, 러닝 중 상한 초과 시 진동/음성 알림 제공, 주간/월간/전체 Zone 2 누적 시간 표시</li>
+          <li>Apple HealthKit을 통해 접근한 건강 데이터는 오직 기기 내에서만 처리되며, 광고·마케팅·데이터 브로커·제3자에게 절대로 공유하거나 판매하지 않습니다.</li>
+        </ul>
+
+        <h2>3. 기기 내 저장 (UserDefaults 및 로컬 캐시)</h2>
+        <p>사용자가 설정한 Zone 2 심박 상한선, 주간 목표 시간, 알림 설정 및 워크아웃 요약 캐시는 사용자의 기기 내부에만 저장되며, iPhone과 Apple Watch 간 동기화는 Apple의 WatchConnectivity를 통해 기기 간 직접 전달됩니다.</p>
+
+        <h2>4. 인앱 결제 (개발자 응원하기)</h2>
+        <p>선택적 후원(Tip Jar) 결제는 전적으로 Apple StoreKit을 통해 처리되며, 개발자는 사용자의 결제 카드 정보나 Apple ID 정보에 접근하지 않습니다.</p>
+
+        <h2>5. 문의처</h2>
+        <p>개인정보처리방침에 관한 문의는 <a href="mailto:support@zonetwo.app">support@zonetwo.app</a> 으로 연락해 주세요.</p>
+      </div>
+
+      <!-- English -->
+      <div class="en">
+        <h1>Privacy Policy</h1>
+        <div class="updated">Effective Date: December 30, 2026</div>
+        <div class="badge">✓ Zero Data Collection · No Accounts · No Ads or Tracking</div>
+
+        <p><strong>ZoneTwo</strong> respects your privacy. All heart rate calculations, alerts, and workout summaries are processed strictly on your own iPhone and Apple Watch.</p>
+
+        <h2>1. Data We Collect</h2>
+        <p>We do <strong>not</strong> collect, transmit, or store any personal data, health data, location data, or usage analytics on external servers. ZoneTwo requires no account or sign-in and contains no third-party analytics or advertising SDKs.</p>
+
+        <h2>2. Apple Health (HealthKit) Data</h2>
+        <ul>
+          <li><strong>Read access:</strong> Date of birth (age), resting heart rate, live heart rate, and running workouts.</li>
+          <li><strong>Write access:</strong> Running workout sessions and heart rate samples (skipped completely when Alert Only mode is enabled).</li>
+          <li><strong>Purpose:</strong> Calculating your Zone 2 heart rate limit, providing real-time wrist alerts during runs, and displaying weekly/monthly/all-time Zone 2 totals.</li>
+          <li>HealthKit data is processed exclusively on your device and is <strong>never</strong> shared with third parties, sold, or used for advertising or data mining.</li>
+        </ul>
+
+        <h2>3. On-Device Storage</h2>
+        <p>Your Zone 2 heart rate ceiling, weekly goal, alert preferences, and cached workout zone summaries are stored locally on your device. Settings sync directly between your iPhone and Apple Watch via Apple WatchConnectivity.</p>
+
+        <h2>4. In-App Purchases (Tip Jar)</h2>
+        <p>Optional Tip Jar purchases are processed entirely by Apple via StoreKit. ZoneTwo never receives or stores your payment information.</p>
+
+        <h2>5. Contact</h2>
+        <p>If you have any questions about this Privacy Policy, please contact <a href="mailto:support@zonetwo.app">support@zonetwo.app</a>.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const isKo = (navigator.language || '').toLowerCase().startsWith('ko');
+    let lang = isKo ? 'ko' : 'en';
+    const btn = document.getElementById('langToggle');
+    function applyLang() {
+      document.body.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang;
+      btn.textContent = lang === 'ko' ? 'English' : '한국어';
+    }
+    btn.addEventListener('click', () => {
+      lang = lang === 'ko' ? 'en' : 'ko';
+      applyLang();
+    });
+    applyLang();
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+"watch.start" = "Start";
+"watch.limit_fmt" = "≤%d";
+"watch.alert_only" = "Alert Only";
+"watch.pause" = "Pause";
+"watch.resume" = "Resume";
+"watch.end" = "End";

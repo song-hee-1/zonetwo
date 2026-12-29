@@ -1,0 +1,214 @@
+import SwiftUI
+import Z2Core
+
+struct HomeView: View {
+    @EnvironmentObject private var store: AppStore
+    @State private var period: AggregationPeriod = .week
+    @State private var showZoneGuide = false
+    @State private var showGoalSheet = false
+    @State private var selectedRun: WorkoutZoneSummary?
+
+    var body: some View {
+        let stats = store.periodStats(for: period)
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Space.md) {
+                Text(periodTitle)
+                    .font(DS.Typography.pageTitle)
+                    .tracking(-0.8)
+                    .foregroundStyle(DS.Color.ink1)
+                    .padding(.top, DS.Space.sm)
+
+                Picker("", selection: $period) {
+                    Text("period.week").tag(AggregationPeriod.week)
+                    Text("period.month").tag(AggregationPeriod.month)
+                    Text("period.all").tag(AggregationPeriod.all)
+                }
+                .pickerStyle(.segmented)
+
+                summaryCard(stats)
+                recentRunsCard
+            }
+            .padding(.horizontal, DS.Space.lg)
+            .padding(.bottom, DS.Space.xxl)
+        }
+        .background(DS.Color.canvas.ignoresSafeArea())
+        .refreshable { await store.refreshWorkouts() }
+        .sheet(isPresented: $showZoneGuide) {
+            ZoneGuideSheet().presentationDetents([.medium]).presentationCornerRadius(DS.Radius.sheet)
+        }
+        .sheet(isPresented: $showGoalSheet) {
+            WeeklyGoalSheet(goalMinutes: Binding(
+                get: { store.settings.weeklyGoalMinutes },
+                set: { mins in store.updateSettings { $0.weeklyGoalMinutes = mins } }
+            ))
+            .presentationDetents([.height(300)])
+            .presentationCornerRadius(DS.Radius.sheet)
+        }
+        .sheet(item: $selectedRun) { run in
+            RunDetailSheet(summary: run).presentationDetents([.medium]).presentationCornerRadius(DS.Radius.sheet)
+        }
+    }
+
+    private func summaryCard(_ stats: PeriodStats) -> some View {
+        VStack(alignment: .leading, spacing: DS.Space.md) {
+            HStack {
+                Text("home.zone2_total").font(DS.Typography.caption).foregroundStyle(DS.Color.ink3)
+                Spacer()
+                Button { showZoneGuide = true } label: {
+                    Image(systemName: "info.circle").font(.system(size: 15, weight: .medium)).foregroundStyle(DS.Color.ink3)
+                }
+                .buttonStyle(.plain)
+            }
+
+            heroMetric(minutes: stats.totalZone2Minutes)
+            periodChart(stats.buckets)
+            Divider().overlay(DS.Color.hairline)
+            summaryFooter(stats)
+        }
+        .padding(DS.Space.lg)
+        .background(DS.Color.surface)
+        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
+    }
+
+    @ViewBuilder
+    private func heroMetric(minutes: Int) -> some View {
+        if period == .all && minutes >= 60 {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text("\(minutes / 60)").font(DS.Typography.iosHero).foregroundStyle(DS.Color.ink1)
+                Text("unit.hour").font(.system(size: 15, weight: .semibold)).foregroundStyle(DS.Color.ink2)
+                Text("\(minutes % 60)").font(DS.Typography.iosHero).foregroundStyle(DS.Color.ink1).padding(.leading, 4)
+                Text("unit.min").font(.system(size: 15, weight: .semibold)).foregroundStyle(DS.Color.ink2)
+            }
+        } else {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text("\(minutes)").font(DS.Typography.iosHero).foregroundStyle(DS.Color.ink1)
+                Text("unit.min").font(.system(size: 15, weight: .semibold)).foregroundStyle(DS.Color.ink2)
+            }
+        }
+    }
+
+    private func periodChart(_ buckets: [PeriodStats.Bucket]) -> some View {
+        let peak = max(1, buckets.map(\.zone2Minutes).max() ?? 1)
+        return HStack(alignment: .bottom, spacing: DS.Space.sm) {
+            ForEach(buckets) { b in
+                VStack(spacing: 6) {
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(b.zone2Minutes > 0 ? DS.Color.zone2iOS : Color(.systemGray5))
+                        .frame(maxWidth: 22)
+                        .frame(height: b.zone2Minutes > 0 ? max(12, CGFloat(b.zone2Minutes) / CGFloat(peak) * 56) : 8)
+                    Text(b.label)
+                        .font(.system(size: 10.5, weight: b.isCurrent ? .heavy : .semibold))
+                        .foregroundStyle(b.isCurrent ? DS.Color.ink1 : DS.Color.ink3)
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .frame(height: 74, alignment: .bottom)
+    }
+
+    @ViewBuilder
+    private func summaryFooter(_ stats: PeriodStats) -> some View {
+        if period == .week {
+            HStack {
+                Button { showGoalSheet = true } label: {
+                    HStack(spacing: 3) {
+                        Text(String(format: NSLocalizedString("home.weekly_goal_fmt", comment: ""), store.settings.weeklyGoalMinutes))
+                        Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold))
+                    }
+                    .font(DS.Typography.caption)
+                    .foregroundStyle(DS.Color.ink3)
+                }
+                .buttonStyle(.plain)
+
+                Spacer()
+
+                let rem = store.settings.weeklyGoalMinutes - stats.totalZone2Minutes
+                Text(rem > 0
+                     ? String(format: NSLocalizedString("home.goal_remaining_fmt", comment: ""), rem)
+                     : NSLocalizedString("home.goal_reached", comment: ""))
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(DS.Color.ink1)
+            }
+        } else {
+            HStack {
+                Text(String(format: NSLocalizedString("home.runs_count_fmt", comment: ""), stats.runCount))
+                    .font(.system(size: 12, weight: .medium)).foregroundStyle(DS.Color.ink3)
+                Spacer()
+                Text(String(format: NSLocalizedString("home.avg_ratio_fmt", comment: ""), stats.averageZone2Percent))
+                    .font(.system(size: 12, weight: .bold)).foregroundStyle(DS.Color.ink1)
+            }
+        }
+    }
+
+    private var recentRunsCard: some View {
+        let runs = Array(store.summaries.prefix(10))
+        return VStack(alignment: .leading, spacing: DS.Space.sm) {
+            HStack {
+                Text("home.recent_runs").font(DS.Typography.caption).foregroundStyle(DS.Color.ink3)
+                Spacer()
+                Text("home.zone2_ratio").font(DS.Typography.caption).foregroundStyle(DS.Color.ink3)
+            }
+            .padding(.bottom, 2)
+
+            if runs.isEmpty {
+                Text("home.empty_runs")
+                    .font(.system(size: 13)).foregroundStyle(DS.Color.ink3)
+                    .frame(maxWidth: .infinity).padding(.vertical, 20)
+            } else {
+                ForEach(Array(runs.enumerated()), id: \.element.id) { idx, run in
+                    Button { selectedRun = run } label: {
+                        VStack(spacing: 7) {
+                            HStack(alignment: .firstTextBaseline) {
+                                HStack(alignment: .firstTextBaseline, spacing: 7) {
+                                    Text(formatDistance(run.distanceMeters))
+                                        .font(.system(size: 14, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.ink1)
+                                    Text(formatShortDay(run.startDate))
+                                        .font(.system(size: 11.5, weight: .medium)).foregroundStyle(DS.Color.ink3)
+                                }
+                                Spacer()
+                                HStack(spacing: 4) {
+                                    Text("\(run.zone2RatioPercent)%")
+                                        .font(.system(size: 15, weight: .bold).monospacedDigit())
+                                        .foregroundStyle(run.zone2RatioPercent >= 80 ? DS.Color.zone2iOS : DS.Color.ink2)
+                                    Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color(.systemGray3))
+                                }
+                            }
+                            ZoneStackedBar(summary: run, height: 4.5)
+                        }
+                        .padding(.vertical, 6).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+
+                    if idx < runs.count - 1 { Divider().overlay(DS.Color.hairline) }
+                }
+            }
+        }
+        .padding(DS.Space.lg)
+        .background(DS.Color.surface)
+        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
+    }
+
+    private var periodTitle: String {
+        switch period {
+        case .week: return NSLocalizedString("home.title.week", comment: "")
+        case .month:
+            let fmt = DateFormatter()
+            fmt.dateFormat = Locale.current.language.languageCode?.identifier == "ko" ? "M월" : "MMMM"
+            return fmt.string(from: Date())
+        case .all: return NSLocalizedString("home.title.all", comment: "")
+        }
+    }
+
+    private func formatDistance(_ meters: Double) -> String {
+        let usesMetric = Locale.current.measurementSystem == .metric
+        let value = Measurement(value: meters, unit: UnitLength.meters).converted(to: usesMetric ? .kilometers : .miles).value
+        return String(format: usesMetric ? "%.1f km" : "%.1f mi", value)
+    }
+
+    private func formatShortDay(_ date: Date) -> String {
+        if Calendar.current.isDateInToday(date) { return NSLocalizedString("date.today", comment: "") }
+        let fmt = DateFormatter()
+        fmt.dateFormat = Locale.current.language.languageCode?.identifier == "ko" ? "EEEE" : "EEE"
+        return fmt.string(from: date)
+    }
+}

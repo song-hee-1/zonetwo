@@ -1,0 +1,6 @@
+"watch.start" = "시작";
+"watch.limit_fmt" = "%d 이하";
+"watch.alert_only" = "알림만 받기";
+"watch.pause" = "일시정지";
+"watch.resume" = "재개";
+"watch.end" = "종료";
