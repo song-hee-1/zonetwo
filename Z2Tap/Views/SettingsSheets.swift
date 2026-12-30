@@ -18,7 +18,7 @@ struct AgeCeilingSheet: View {
                         dismiss()
                     } label: {
                         HStack {
-                            Text(LocalizedStringKey("age.group.\(preset.id)")).font(.system(size: 15.5, weight: .bold)).foregroundStyle(DS.Color.ink1)
+                            Text(NSLocalizedString("age.group.\(preset.id)", comment: "")).font(.system(size: 15.5, weight: .bold)).foregroundStyle(DS.Color.ink1)
                             Spacer()
                             Text(String(format: NSLocalizedString("age.bpm_fmt", comment: ""), preset.ceilingBPM))
                                 .font(.system(size: 15, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.zone2iOS)

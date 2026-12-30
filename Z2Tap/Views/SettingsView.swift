@@ -26,7 +26,7 @@ struct SettingsView: View {
                 Button {
                     if let url = privacyPolicyURL { openURL(url) }
                 } label: {
-                    Text("settings.legal_foot")
+                    Text(legalFootText)
                         .font(.system(size: 13))
                         .foregroundStyle(DS.Color.ink3)
                         .frame(maxWidth: .infinity)
@@ -87,7 +87,7 @@ struct SettingsView: View {
 
     private var alertOptionsCard: some View {
         VStack(spacing: 0) {
-            chipRow("settings.haptic_title", sub: "settings.haptic_sub", chip: LocalizedStringKey("haptic.\(store.settings.hapticStrength.rawValue)")) {
+            chipRow("settings.haptic_title", sub: "settings.haptic_sub", chip: NSLocalizedString("haptic.\(store.settings.hapticStrength.rawValue)", comment: "")) {
                 store.updateSettings { $0.hapticStrength = $0.hapticStrength.next() }
             }
             Divider().overlay(DS.Color.hairline)
@@ -98,7 +98,7 @@ struct SettingsView: View {
             ))
             Divider().overlay(DS.Color.hairline)
 
-            chipRow("settings.repeat_title", sub: "settings.repeat_sub", chip: LocalizedStringKey(repeatIntervalText)) {
+            chipRow("settings.repeat_title", sub: "settings.repeat_sub", chip: repeatIntervalText) {
                 store.updateSettings { $0.repeatInterval = $0.repeatInterval.next() }
             }
             Divider().overlay(DS.Color.hairline)
@@ -126,7 +126,7 @@ struct SettingsView: View {
         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
     }
 
-    private func chipRow(_ title: LocalizedStringKey, sub: LocalizedStringKey, chip: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+    private func chipRow(_ title: LocalizedStringKey, sub: LocalizedStringKey, chip: String, action: @escaping () -> Void) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(DS.Typography.body)
@@ -181,6 +181,10 @@ struct SettingsView: View {
     }
 
     private var isKorean: Bool { Locale.current.language.languageCode?.identifier == "ko" }
+    private var legalFootText: String {
+        let ver = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.1"
+        return NSLocalizedString("settings.legal_foot", comment: "").replacingOccurrences(of: "1.0.0", with: ver)
+    }
     private var feedbackURL: URL? { URL(string: "https://song-hee-1.github.io/zonetwo/") }
     private var privacyPolicyURL: URL? { URL(string: "https://song-hee-1.github.io/zonetwo/privacy.html") }
 }

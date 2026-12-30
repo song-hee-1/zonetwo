@@ -21,7 +21,7 @@ struct ZoneGuideSheet: View {
                                 .foregroundStyle(isTarget ? DS.Color.zone2iOS : DS.Color.ink3)
                         }
                         Spacer()
-                        Text(LocalizedStringKey("guide.zone\(zone.rawValue)"))
+                        Text(NSLocalizedString("guide.zone\(zone.rawValue)", comment: ""))
                             .font(.system(size: 14, weight: isTarget ? .bold : .regular))
                             .foregroundStyle(isTarget ? DS.Color.ink1 : DS.Color.ink2)
                     }
