@@ -63,7 +63,7 @@
 "settings.repeat_title" = "Repeat Alert";
 "settings.repeat_sub" = "While above your limit";
 "settings.alert_only_title" = "Alert Only";
-"settings.alert_only_sub" = "Use with NRC or other apps";
+"settings.alert_only_sub" = "When using another running app";
 
 /* Support & Tip Jar */
 "support.review" = "Rate on App Store";

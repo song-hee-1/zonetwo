@@ -63,7 +63,7 @@
 "settings.repeat_title" = "반복 알림";
 "settings.repeat_sub" = "구간 초과가 계속될 때";
 "settings.alert_only_title" = "알림만 받기";
-"settings.alert_only_sub" = "NRC 등 다른 앱과 함께 뛸 때";
+"settings.alert_only_sub" = "다른 러닝 앱과 함께 뛸 때";
 
 /* Support & Tip Jar */
 "support.review" = "앱스토어 리뷰 남기기";
@@ -75,9 +75,9 @@
 "tip.item.espresso" = "☕️ 아메리카노 한 잔";
 "tip.item.latte" = "🥛 라떼 한 잔";
 "tip.item.treat" = "🥐 러닝 후 간식";
-"tip.price.espresso" = "₩2,200";
-"tip.price.latte" = "₩4,400";
-"tip.price.treat" = "₩6,600";
+"tip.price.espresso" = "₩3,300";
+"tip.price.latte" = "₩6,600";
+"tip.price.treat" = "₩11,000";
 "tip.thanks_fmt" = "%@ 응원 감사합니다! 더 좋은 앱으로 보답할게요.";
 
 /* Age Sheet */

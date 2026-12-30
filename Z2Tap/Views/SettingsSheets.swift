@@ -52,9 +52,20 @@ struct TipJarSheet: View {
 
             VStack(spacing: 10) {
                 if tipJar.products.isEmpty {
-                    placeholderRow("tip.item.espresso", price: "tip.price.espresso")
-                    placeholderRow("tip.item.latte", price: "tip.price.latte")
-                    placeholderRow("tip.item.treat", price: "tip.price.treat")
+                    if tipJar.isLoading {
+                        ProgressView()
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 36)
+                    } else {
+                        Button { Task { await tipJar.loadProducts() } } label: {
+                            VStack(spacing: 10) {
+                                placeholderRow("tip.item.espresso", price: "tip.price.espresso")
+                                placeholderRow("tip.item.latte", price: "tip.price.latte")
+                                placeholderRow("tip.item.treat", price: "tip.price.treat")
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
                 } else {
                     ForEach(tipJar.products, id: \.id) { product in
                         Button { Task { await tipJar.purchase(product) } } label: {
@@ -81,6 +92,11 @@ struct TipJarSheet: View {
         }
         .padding(DS.Space.xl)
         .onAppear { tipJar.clearThankYou() }
+        .task {
+            if tipJar.products.isEmpty {
+                await tipJar.loadProducts()
+            }
+        }
     }
 
     private func placeholderRow(_ title: LocalizedStringKey, price: LocalizedStringKey) -> some View {

@@ -1,2 +1,2 @@
 "NSHealthShareUsageDescription" = "Reads your age, resting heart rate, and running workouts to calculate your Zone 2 heart rate limit and weekly Zone 2 time.";
-"NSHealthUpdateUsageDescription" = "Saves your Zone 2 running workouts to Apple Health so they sync with Apple Fitness and Strava.";
+"NSHealthUpdateUsageDescription" = "Saves your Zone 2 running workouts to Apple Health so they appear in Apple Fitness.";
