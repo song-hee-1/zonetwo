@@ -43,6 +43,8 @@ targets:
       path: Z2Tap/Info.plist
       properties:
         CFBundleDisplayName: ZoneTwo
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         NSHealthShareUsageDescription: "Reads your age, resting heart rate, and running workouts to calculate your Zone 2 heart rate limit and weekly Zone 2 time."
         NSHealthUpdateUsageDescription: "Saves your Zone 2 running workouts to Apple Health so they sync with Apple Fitness and Strava."
         UILaunchScreen: {}
@@ -73,6 +75,8 @@ targets:
       path: Z2TapWatch/Info.plist
       properties:
         CFBundleDisplayName: ZoneTwo
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         WKApplication: true
         WKCompanionAppBundleIdentifier: com.z2tap.Z2Tap
         WKBackgroundModes:
