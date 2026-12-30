@@ -32,22 +32,22 @@ struct HeroStepperControl: View {
         HStack {
             circleButton("minus", action: onDecrement)
             Spacer()
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
                 Text(valueText).font(DS.Typography.stepperHero).foregroundStyle(DS.Color.ink1)
-                Text(unitKey).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(DS.Color.ink3)
+                Text(unitKey).font(.system(size: 15, weight: .semibold)).foregroundStyle(DS.Color.ink3)
             }
             Spacer()
             circleButton("plus", action: onIncrement)
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, 10)
     }
 
     private func circleButton(_ icon: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 15, weight: .semibold))
+                .font(.system(size: 18, weight: .semibold))
                 .foregroundStyle(DS.Color.ink1)
-                .frame(width: 34, height: 34)
+                .frame(width: 44, height: 44)
                 .background(DS.Color.canvas)
                 .clipShape(Circle())
         }
@@ -63,13 +63,15 @@ struct SheetHeader: View {
     var body: some View {
         HStack {
             Text(titleKey)
-                .font(muted ? .system(size: 15, weight: .bold) : DS.Typography.sheetTitle)
+                .font(muted ? .system(size: 18, weight: .bold) : DS.Typography.sheetTitle)
                 .foregroundStyle(muted ? DS.Color.ink2 : DS.Color.ink1)
             Spacer()
             Button(action: onClose) {
                 Image(systemName: "xmark.circle.fill")
-                    .font(.system(size: 22))
+                    .font(.system(size: 26))
                     .foregroundStyle(Color(.systemGray3))
+                    .frame(width: 36, height: 36)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
         }

@@ -7,27 +7,27 @@ struct ZoneGuideSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Space.md) {
             SheetHeader(titleKey: "guide.title") { dismiss() }
-            Text("guide.desc").font(.system(size: 13)).foregroundStyle(DS.Color.ink2)
+            Text("guide.desc").font(.system(size: 15)).foregroundStyle(DS.Color.ink2)
 
-            VStack(spacing: 6) {
+            VStack(spacing: 8) {
                 ForEach(HeartRateZone.allCases) { zone in
                     let isTarget = zone == .zone2
                     HStack {
                         HStack(spacing: DS.Space.sm) {
-                            Capsule().fill(DS.Color.forZone(zone)).frame(width: 6, height: 16)
-                            Text(zone.displayName).font(.system(size: 13, weight: isTarget ? .bold : .medium))
+                            Capsule().fill(DS.Color.forZone(zone)).frame(width: 6, height: 18)
+                            Text(zone.displayName).font(.system(size: 15, weight: isTarget ? .bold : .medium))
                             Text(zone.percentageLabel)
-                                .font(.system(size: 11.5, weight: isTarget ? .semibold : .regular).monospacedDigit())
+                                .font(.system(size: 13.5, weight: isTarget ? .semibold : .regular).monospacedDigit())
                                 .foregroundStyle(isTarget ? DS.Color.zone2iOS : DS.Color.ink3)
                         }
                         Spacer()
                         Text(LocalizedStringKey("guide.zone\(zone.rawValue)"))
-                            .font(.system(size: 12.5, weight: isTarget ? .bold : .regular))
+                            .font(.system(size: 14, weight: isTarget ? .bold : .regular))
                             .foregroundStyle(isTarget ? DS.Color.ink1 : DS.Color.ink2)
                     }
-                    .padding(.horizontal, DS.Space.md).padding(.vertical, 9)
+                    .padding(.horizontal, DS.Space.md).padding(.vertical, 12)
                     .background(isTarget ? DS.Color.zone2iOS.opacity(0.11) : DS.Color.canvas)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
             }
             Spacer()
@@ -57,11 +57,11 @@ struct WeeklyGoalSheet: View {
                     let active = goalMinutes == preset
                     Button { goalMinutes = preset } label: {
                         Text(String(format: NSLocalizedString("goal.preset_fmt", comment: ""), preset))
-                            .font(.system(size: 12.5, weight: active ? .bold : .semibold).monospacedDigit())
+                            .font(.system(size: 14.5, weight: active ? .bold : .semibold).monospacedDigit())
                             .foregroundStyle(active ? DS.Color.ink1 : DS.Color.ink3)
-                            .frame(maxWidth: .infinity).padding(.vertical, DS.Space.sm)
+                            .frame(maxWidth: .infinity).padding(.vertical, 10)
                             .background(active ? DS.Color.surface : Color.clear)
-                            .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
                     .buttonStyle(.plain)
                 }
@@ -71,9 +71,9 @@ struct WeeklyGoalSheet: View {
 
             Button { dismiss() } label: {
                 Text("common.done").font(DS.Typography.body).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity).frame(height: 44)
+                    .frame(maxWidth: .infinity).frame(height: 50)
                     .background(DS.Color.ink1)
-                    .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
             .buttonStyle(.plain)
         }
@@ -91,7 +91,7 @@ struct RunDetailSheet: View {
                 Text(formattedTitle).font(DS.Typography.sheetTitle)
                 Spacer()
                 Button { dismiss() } label: {
-                    Image(systemName: "xmark.circle.fill").font(.system(size: 22)).foregroundStyle(Color(.systemGray3))
+                    Image(systemName: "xmark.circle.fill").font(.system(size: 26)).foregroundStyle(Color(.systemGray3))
                 }
                 .buttonStyle(.plain)
             }
@@ -99,38 +99,38 @@ struct RunDetailSheet: View {
             Text(String(format: NSLocalizedString("run.sub_fmt", comment: ""), Int(summary.durationSeconds / 60), Int(summary.averageBPM.rounded())))
                 .font(DS.Typography.caption).foregroundStyle(DS.Color.ink3)
 
-            ZoneStackedBar(summary: summary, height: 12)
+            ZoneStackedBar(summary: summary, height: 14)
 
             VStack(spacing: 0) {
                 ForEach(HeartRateZone.allCases) { zone in
                     let isTarget = zone == .zone2
                     HStack {
                         HStack(spacing: DS.Space.sm) {
-                            Circle().fill(DS.Color.forZone(zone)).frame(width: 7, height: 7)
-                            Text(zone.displayName).font(.system(size: 13, weight: isTarget ? .bold : .medium)).foregroundStyle(isTarget ? DS.Color.ink1 : DS.Color.ink2)
-                            Text(zone.percentageLabel).font(.system(size: 11.5).monospacedDigit()).foregroundStyle(isTarget ? DS.Color.zone2iOS : DS.Color.ink3)
+                            Circle().fill(DS.Color.forZone(zone)).frame(width: 8, height: 8)
+                            Text(zone.displayName).font(.system(size: 15, weight: isTarget ? .bold : .medium)).foregroundStyle(isTarget ? DS.Color.ink1 : DS.Color.ink2)
+                            Text(zone.percentageLabel).font(.system(size: 13).monospacedDigit()).foregroundStyle(isTarget ? DS.Color.zone2iOS : DS.Color.ink3)
                         }
                         Spacer()
                         Text("\(formatMMSS(summary.seconds(for: zone))) · \(summary.percentage(for: zone))%")
-                            .font(.system(size: 12.5, weight: isTarget ? .heavy : .semibold).monospacedDigit())
+                            .font(.system(size: 14.5, weight: isTarget ? .heavy : .semibold).monospacedDigit())
                             .foregroundStyle(isTarget ? DS.Color.zone2iOS : DS.Color.ink2)
                     }
-                    .padding(.vertical, 9)
+                    .padding(.vertical, 12)
                     if zone != .zone5 { Divider().overlay(DS.Color.hairline) }
                 }
             }
             .padding(.horizontal, DS.Space.md).background(DS.Color.canvas)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
 
             HStack {
                 Text(String(format: NSLocalizedString("run.outside_fmt", comment: ""), summary.outsideZone2Percent))
-                    .font(.system(size: 12)).foregroundStyle(DS.Color.ink2)
+                    .font(.system(size: 14)).foregroundStyle(DS.Color.ink2)
                 Spacer()
                 Text(String(format: NSLocalizedString("run.max_fmt", comment: ""), Int(summary.maxBPM.rounded())))
-                    .font(.system(size: 12, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.ink1)
+                    .font(.system(size: 14, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.ink1)
             }
-            .padding(.horizontal, DS.Space.md).padding(.vertical, 10)
-            .background(DS.Color.canvas).clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+            .padding(.horizontal, DS.Space.md).padding(.vertical, 13)
+            .background(DS.Color.canvas).clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
 
             Spacer()
         }

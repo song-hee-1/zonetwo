@@ -41,7 +41,7 @@ struct HomeView: View {
                 get: { store.settings.weeklyGoalMinutes },
                 set: { mins in store.updateSettings { $0.weeklyGoalMinutes = mins } }
             ))
-            .presentationDetents([.height(300)])
+            .presentationDetents([.height(340)])
             .presentationCornerRadius(DS.Radius.sheet)
         }
         .sheet(item: $selectedRun) { run in
@@ -55,7 +55,7 @@ struct HomeView: View {
                 Text("home.zone2_total").font(DS.Typography.caption).foregroundStyle(DS.Color.ink3)
                 Spacer()
                 Button { showZoneGuide = true } label: {
-                    Image(systemName: "info.circle").font(.system(size: 15, weight: .medium)).foregroundStyle(DS.Color.ink3)
+                    Image(systemName: "info.circle").font(.system(size: 18, weight: .medium)).foregroundStyle(DS.Color.ink3)
                 }
                 .buttonStyle(.plain)
             }
@@ -73,16 +73,16 @@ struct HomeView: View {
     @ViewBuilder
     private func heroMetric(minutes: Int) -> some View {
         if period == .all && minutes >= 60 {
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
                 Text("\(minutes / 60)").font(DS.Typography.iosHero).foregroundStyle(DS.Color.ink1)
-                Text("unit.hour").font(.system(size: 15, weight: .semibold)).foregroundStyle(DS.Color.ink2)
+                Text("unit.hour").font(.system(size: 18, weight: .semibold)).foregroundStyle(DS.Color.ink2)
                 Text("\(minutes % 60)").font(DS.Typography.iosHero).foregroundStyle(DS.Color.ink1).padding(.leading, 4)
-                Text("unit.min").font(.system(size: 15, weight: .semibold)).foregroundStyle(DS.Color.ink2)
+                Text("unit.min").font(.system(size: 18, weight: .semibold)).foregroundStyle(DS.Color.ink2)
             }
         } else {
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
                 Text("\(minutes)").font(DS.Typography.iosHero).foregroundStyle(DS.Color.ink1)
-                Text("unit.min").font(.system(size: 15, weight: .semibold)).foregroundStyle(DS.Color.ink2)
+                Text("unit.min").font(.system(size: 18, weight: .semibold)).foregroundStyle(DS.Color.ink2)
             }
         }
     }
@@ -91,19 +91,19 @@ struct HomeView: View {
         let peak = max(1, buckets.map(\.zone2Minutes).max() ?? 1)
         return HStack(alignment: .bottom, spacing: DS.Space.sm) {
             ForEach(buckets) { b in
-                VStack(spacing: 6) {
-                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                VStack(spacing: 8) {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .fill(b.zone2Minutes > 0 ? DS.Color.zone2iOS : Color(.systemGray5))
-                        .frame(maxWidth: 22)
-                        .frame(height: b.zone2Minutes > 0 ? max(12, CGFloat(b.zone2Minutes) / CGFloat(peak) * 56) : 8)
+                        .frame(maxWidth: 28)
+                        .frame(height: b.zone2Minutes > 0 ? max(16, CGFloat(b.zone2Minutes) / CGFloat(peak) * 80) : 10)
                     Text(b.label)
-                        .font(.system(size: 10.5, weight: b.isCurrent ? .heavy : .semibold))
+                        .font(.system(size: 13, weight: b.isCurrent ? .heavy : .semibold))
                         .foregroundStyle(b.isCurrent ? DS.Color.ink1 : DS.Color.ink3)
                 }
                 .frame(maxWidth: .infinity)
             }
         }
-        .frame(height: 74, alignment: .bottom)
+        .frame(height: 108, alignment: .bottom)
     }
 
     @ViewBuilder
@@ -111,11 +111,11 @@ struct HomeView: View {
         if period == .week {
             HStack {
                 Button { showGoalSheet = true } label: {
-                    HStack(spacing: 3) {
+                    HStack(spacing: 4) {
                         Text(String(format: NSLocalizedString("home.weekly_goal_fmt", comment: ""), store.settings.weeklyGoalMinutes))
-                        Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold))
+                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold))
                     }
-                    .font(DS.Typography.caption)
+                    .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(DS.Color.ink3)
                 }
                 .buttonStyle(.plain)
@@ -126,16 +126,16 @@ struct HomeView: View {
                 Text(rem > 0
                      ? String(format: NSLocalizedString("home.goal_remaining_fmt", comment: ""), rem)
                      : NSLocalizedString("home.goal_reached", comment: ""))
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.system(size: 14, weight: .bold))
                     .foregroundStyle(DS.Color.ink1)
             }
         } else {
             HStack {
                 Text(String(format: NSLocalizedString("home.runs_count_fmt", comment: ""), stats.runCount))
-                    .font(.system(size: 12, weight: .medium)).foregroundStyle(DS.Color.ink3)
+                    .font(.system(size: 14, weight: .medium)).foregroundStyle(DS.Color.ink3)
                 Spacer()
                 Text(String(format: NSLocalizedString("home.avg_ratio_fmt", comment: ""), stats.averageZone2Percent))
-                    .font(.system(size: 12, weight: .bold)).foregroundStyle(DS.Color.ink1)
+                    .font(.system(size: 14, weight: .bold)).foregroundStyle(DS.Color.ink1)
             }
         }
     }
@@ -148,34 +148,35 @@ struct HomeView: View {
                 Spacer()
                 Text("home.zone2_ratio").font(DS.Typography.caption).foregroundStyle(DS.Color.ink3)
             }
-            .padding(.bottom, 2)
+            .padding(.bottom, 4)
 
             if runs.isEmpty {
                 Text("home.empty_runs")
-                    .font(.system(size: 13)).foregroundStyle(DS.Color.ink3)
-                    .frame(maxWidth: .infinity).padding(.vertical, 20)
+                    .font(.system(size: 15)).foregroundStyle(DS.Color.ink3)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity).padding(.vertical, 28)
             } else {
                 ForEach(Array(runs.enumerated()), id: \.element.id) { idx, run in
                     Button { selectedRun = run } label: {
-                        VStack(spacing: 7) {
+                        VStack(spacing: 9) {
                             HStack(alignment: .firstTextBaseline) {
-                                HStack(alignment: .firstTextBaseline, spacing: 7) {
+                                HStack(alignment: .firstTextBaseline, spacing: 8) {
                                     Text(formatDistance(run.distanceMeters))
-                                        .font(.system(size: 14, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.ink1)
+                                        .font(.system(size: 16.5, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.ink1)
                                     Text(formatShortDay(run.startDate))
-                                        .font(.system(size: 11.5, weight: .medium)).foregroundStyle(DS.Color.ink3)
+                                        .font(.system(size: 13.5, weight: .medium)).foregroundStyle(DS.Color.ink3)
                                 }
                                 Spacer()
-                                HStack(spacing: 4) {
+                                HStack(spacing: 5) {
                                     Text("\(run.zone2RatioPercent)%")
-                                        .font(.system(size: 15, weight: .bold).monospacedDigit())
+                                        .font(.system(size: 17, weight: .bold).monospacedDigit())
                                         .foregroundStyle(run.zone2RatioPercent >= 80 ? DS.Color.zone2iOS : DS.Color.ink2)
-                                    Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color(.systemGray3))
+                                    Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color(.systemGray3))
                                 }
                             }
-                            ZoneStackedBar(summary: run, height: 4.5)
+                            ZoneStackedBar(summary: run, height: 6)
                         }
-                        .padding(.vertical, 6).contentShape(Rectangle())
+                        .padding(.vertical, 10).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
 

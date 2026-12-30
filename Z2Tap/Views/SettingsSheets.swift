@@ -9,7 +9,7 @@ struct AgeCeilingSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Space.md) {
             SheetHeader(titleKey: "age.sheet.title") { dismiss() }
-            Text("age.sheet.desc").font(.system(size: 13)).foregroundStyle(DS.Color.ink2)
+            Text("age.sheet.desc").font(.system(size: 15)).foregroundStyle(DS.Color.ink2)
 
             VStack(spacing: 0) {
                 ForEach(ZoneCalculator.agePresets) { preset in
@@ -18,13 +18,13 @@ struct AgeCeilingSheet: View {
                         dismiss()
                     } label: {
                         HStack {
-                            Text(LocalizedStringKey("age.group.\(preset.id)")).font(.system(size: 13.5, weight: .bold)).foregroundStyle(DS.Color.ink1)
+                            Text(LocalizedStringKey("age.group.\(preset.id)")).font(.system(size: 15.5, weight: .bold)).foregroundStyle(DS.Color.ink1)
                             Spacer()
                             Text(String(format: NSLocalizedString("age.bpm_fmt", comment: ""), preset.ceilingBPM))
-                                .font(.system(size: 13, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.zone2iOS)
-                            Text("common.apply").font(.system(size: 11.5, weight: .semibold)).foregroundStyle(DS.Color.ink3).padding(.leading, 6)
+                                .font(.system(size: 15, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.zone2iOS)
+                            Text("common.apply").font(.system(size: 13.5, weight: .semibold)).foregroundStyle(DS.Color.ink3).padding(.leading, 8)
                         }
-                        .padding(.vertical, 11).contentShape(Rectangle())
+                        .padding(.vertical, 14).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
 
@@ -32,9 +32,9 @@ struct AgeCeilingSheet: View {
                 }
             }
             .padding(.horizontal, DS.Space.md).background(DS.Color.canvas)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
 
-            Text("age.sheet.note").font(.system(size: 11.5)).foregroundStyle(DS.Color.ink3)
+            Text("age.sheet.note").font(.system(size: 13)).foregroundStyle(DS.Color.ink3)
             Spacer()
         }
         .padding(DS.Space.xl)
@@ -48,9 +48,9 @@ struct TipJarSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Space.md) {
             SheetHeader(titleKey: "tip.title") { dismiss() }
-            Text("tip.desc").font(.system(size: 13)).foregroundStyle(DS.Color.ink2)
+            Text("tip.desc").font(.system(size: 15)).foregroundStyle(DS.Color.ink2)
 
-            VStack(spacing: DS.Space.sm) {
+            VStack(spacing: 10) {
                 if tipJar.products.isEmpty {
                     placeholderRow("tip.item.espresso", price: "tip.price.espresso")
                     placeholderRow("tip.item.latte", price: "tip.price.latte")
@@ -59,12 +59,12 @@ struct TipJarSheet: View {
                     ForEach(tipJar.products, id: \.id) { product in
                         Button { Task { await tipJar.purchase(product) } } label: {
                             HStack {
-                                Text(product.displayName).font(.system(size: 14, weight: .bold)).foregroundStyle(DS.Color.ink1)
+                                Text(product.displayName).font(.system(size: 16, weight: .bold)).foregroundStyle(DS.Color.ink1)
                                 Spacer()
-                                Text(product.displayPrice).font(.system(size: 14, weight: .heavy).monospacedDigit()).foregroundStyle(DS.Color.zone2iOS)
+                                Text(product.displayPrice).font(.system(size: 16, weight: .heavy).monospacedDigit()).foregroundStyle(DS.Color.zone2iOS)
                             }
-                            .padding(.horizontal, 14).padding(.vertical, 13)
-                            .background(DS.Color.canvas).clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                            .padding(.horizontal, 16).padding(.vertical, 16)
+                            .background(DS.Color.canvas).clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
                         }
                         .buttonStyle(.plain)
                         .disabled(tipJar.isPurchasing)
@@ -74,7 +74,7 @@ struct TipJarSheet: View {
 
             if let name = tipJar.lastPurchasedName {
                 Text(String(format: NSLocalizedString("tip.thanks_fmt", comment: ""), name))
-                    .font(.system(size: 12.5, weight: .semibold)).foregroundStyle(DS.Color.zone2iOS)
+                    .font(.system(size: 14, weight: .semibold)).foregroundStyle(DS.Color.zone2iOS)
                     .frame(maxWidth: .infinity)
             }
             Spacer()
@@ -85,11 +85,11 @@ struct TipJarSheet: View {
 
     private func placeholderRow(_ title: LocalizedStringKey, price: LocalizedStringKey) -> some View {
         HStack {
-            Text(title).font(.system(size: 14, weight: .bold)).foregroundStyle(DS.Color.ink1)
+            Text(title).font(.system(size: 16, weight: .bold)).foregroundStyle(DS.Color.ink1)
             Spacer()
-            Text(price).font(.system(size: 14, weight: .heavy).monospacedDigit()).foregroundStyle(DS.Color.zone2iOS)
+            Text(price).font(.system(size: 16, weight: .heavy).monospacedDigit()).foregroundStyle(DS.Color.zone2iOS)
         }
-        .padding(.horizontal, 14).padding(.vertical, 13)
-        .background(DS.Color.canvas).clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+        .padding(.horizontal, 16).padding(.vertical, 16)
+        .background(DS.Color.canvas).clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
     }
 }

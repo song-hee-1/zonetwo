@@ -27,10 +27,10 @@ struct SettingsView: View {
                     if let url = privacyPolicyURL { openURL(url) }
                 } label: {
                     Text("settings.legal_foot")
-                        .font(.system(size: 11))
+                        .font(.system(size: 13))
                         .foregroundStyle(DS.Color.ink3)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
+                        .padding(.vertical, 8)
                 }
                 .buttonStyle(.plain)
             }
@@ -45,7 +45,7 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $showTipSheet) {
             TipJarSheet(tipJar: store.tipJar)
-                .presentationDetents([.height(360)])
+                .presentationDetents([.height(420)])
                 .presentationCornerRadius(DS.Radius.sheet)
         }
     }
@@ -56,7 +56,7 @@ struct SettingsView: View {
                 Text("settings.ceiling_title").font(DS.Typography.caption).foregroundStyle(DS.Color.ink3)
                 Spacer()
                 Button { showAgeSheet = true } label: {
-                    Image(systemName: "info.circle").font(.system(size: 15, weight: .medium)).foregroundStyle(DS.Color.ink3)
+                    Image(systemName: "info.circle").font(.system(size: 18, weight: .medium)).foregroundStyle(DS.Color.ink3)
                 }
                 .buttonStyle(.plain)
             }
@@ -70,14 +70,14 @@ struct SettingsView: View {
 
             if store.settings.ceilingSource != .autoHealth {
                 HStack {
-                    Text(customSourceText).font(.system(size: 11.5)).foregroundStyle(DS.Color.ink3)
+                    Text(customSourceText).font(.system(size: 13)).foregroundStyle(DS.Color.ink3)
                     Spacer()
                     Button { store.resetToAutoCeiling() } label: {
-                        Text("settings.reset_auto").font(.system(size: 11.5, weight: .bold)).foregroundStyle(DS.Color.zone2iOS)
+                        Text("settings.reset_auto").font(.system(size: 13.5, weight: .bold)).foregroundStyle(DS.Color.zone2iOS)
                     }
                     .buttonStyle(.plain)
                 }
-                .padding(.top, 2)
+                .padding(.top, 4)
             }
         }
         .padding(DS.Space.lg)
@@ -128,30 +128,30 @@ struct SettingsView: View {
 
     private func chipRow(_ title: LocalizedStringKey, sub: LocalizedStringKey, chip: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         HStack {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(DS.Typography.body)
-                Text(sub).font(.system(size: 11.5)).foregroundStyle(DS.Color.ink3)
+                Text(sub).font(DS.Typography.subtext).foregroundStyle(DS.Color.ink3)
             }
             Spacer()
             Button(action: action) {
-                Text(chip).font(.system(size: 12, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.ink1)
-                    .padding(.horizontal, 10).frame(height: 26).background(DS.Color.canvas)
+                Text(chip).font(.system(size: 14, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.ink1)
+                    .padding(.horizontal, 14).frame(height: 34).background(DS.Color.canvas)
                     .clipShape(RoundedRectangle(cornerRadius: DS.Radius.chip, style: .continuous))
             }
             .buttonStyle(.plain)
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, 13)
     }
 
     private func toggleRow(_ title: LocalizedStringKey, sub: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
         Toggle(isOn: isOn) {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(DS.Typography.body)
-                Text(sub).font(.system(size: 11.5)).foregroundStyle(DS.Color.ink3)
+                Text(sub).font(DS.Typography.subtext).foregroundStyle(DS.Color.ink3)
             }
         }
         .tint(DS.Color.zone2iOS)
-        .padding(.vertical, 8)
+        .padding(.vertical, 11)
     }
 
     private func supportRow(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
@@ -159,9 +159,9 @@ struct SettingsView: View {
             HStack {
                 Text(title).font(DS.Typography.body).foregroundStyle(DS.Color.ink1)
                 Spacer()
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color(.systemGray3))
+                Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color(.systemGray3))
             }
-            .padding(.vertical, 12).contentShape(Rectangle())
+            .padding(.vertical, 15).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }

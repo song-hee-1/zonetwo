@@ -34,28 +34,29 @@ public enum DS {
 
     public enum Typography {
         public static let watchBPM: Font    = .system(size: 68, weight: .bold).monospacedDigit()
-        public static let iosHero: Font     = .system(size: 36, weight: .heavy).monospacedDigit()
-        public static let stepperHero: Font = .system(size: 28, weight: .heavy).monospacedDigit()
-        public static let pageTitle: Font   = .system(size: 28, weight: .heavy)
-        public static let sheetTitle: Font  = .system(size: 16, weight: .bold)
-        public static let body: Font        = .system(size: 14, weight: .semibold)
-        public static let caption: Font     = .system(size: 12, weight: .semibold)
+        public static let iosHero: Font     = .system(size: 46, weight: .heavy).monospacedDigit()
+        public static let stepperHero: Font = .system(size: 36, weight: .heavy).monospacedDigit()
+        public static let pageTitle: Font   = .system(size: 34, weight: .heavy)
+        public static let sheetTitle: Font  = .system(size: 20, weight: .bold)
+        public static let body: Font        = .system(size: 16, weight: .semibold)
+        public static let caption: Font     = .system(size: 13.5, weight: .semibold)
+        public static let subtext: Font     = .system(size: 13, weight: .regular)
     }
 
     public enum Space {
         public static let xs: CGFloat  = 4
         public static let sm: CGFloat  = 8
-        public static let md: CGFloat  = 12
-        public static let lg: CGFloat  = 16
-        public static let xl: CGFloat  = 20
-        public static let xxl: CGFloat = 24
+        public static let md: CGFloat  = 14
+        public static let lg: CGFloat  = 18
+        public static let xl: CGFloat  = 22
+        public static let xxl: CGFloat = 28
     }
 
     public enum Radius {
-        public static let chip: CGFloat    = 8
-        public static let control: CGFloat = 12
-        public static let card: CGFloat    = 20
-        public static let sheet: CGFloat   = 24
+        public static let chip: CGFloat    = 10
+        public static let control: CGFloat = 14
+        public static let card: CGFloat    = 22
+        public static let sheet: CGFloat   = 26
     }
 }
 
