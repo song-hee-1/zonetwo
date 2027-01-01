@@ -1,5 +1,6 @@
 import SwiftUI
 import StoreKit
+import WorkoutKit
 import Z2Core
 
 struct AgeCeilingSheet: View {
@@ -107,5 +108,74 @@ struct TipJarSheet: View {
         }
         .padding(.horizontal, 16).padding(.vertical, 16)
         .background(DS.Color.canvas).clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+    }
+}
+
+struct AppleWorkoutExportSheet: View {
+    let range: ClosedRange<Int>
+    let rangeLabel: String
+    @Environment(\.dismiss) private var dismiss
+    @State private var selectedPlan: WorkoutPlan?
+    @State private var showPreview = false
+
+    private var supportedKinds: [WorkoutKind] {
+        let list = AppleWorkoutBridge.supportedKindsWithHRAlert(range: range)
+        return list.isEmpty ? [.running, .walking, .cycling] : list
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Space.md) {
+            SheetHeader(titleKey: "workoutkit.title") { dismiss() }
+            Text(String(format: NSLocalizedString("workoutkit.desc_fmt", comment: ""), rangeLabel))
+                .font(.system(size: 15))
+                .foregroundStyle(DS.Color.ink2)
+
+            VStack(spacing: 0) {
+                ForEach(supportedKinds) { kind in
+                    Button {
+                        if let plan = AppleWorkoutBridge.makePlan(kind: kind, range: range) {
+                            selectedPlan = plan
+                            showPreview = true
+                        }
+                    } label: {
+                        HStack(spacing: DS.Space.sm) {
+                            Image(systemName: kind.sfSymbol)
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundStyle(DS.Color.zone2iOS)
+                                .frame(width: 24)
+                            Text(NSLocalizedString("workout.\(kind.rawValue)", comment: ""))
+                                .font(.system(size: 16, weight: .bold))
+                                .foregroundStyle(DS.Color.ink1)
+                            Spacer()
+                            Text("\(rangeLabel) BPM")
+                                .font(.system(size: 13.5, weight: .semibold).monospacedDigit())
+                                .foregroundStyle(DS.Color.ink3)
+                            Image(systemName: "plus.circle.fill")
+                                .font(.system(size: 18))
+                                .foregroundStyle(DS.Color.zone2iOS)
+                                .padding(.leading, 4)
+                        }
+                        .padding(.vertical, 14)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+
+                    if kind != supportedKinds.last { Divider().overlay(DS.Color.hairline) }
+                }
+            }
+            .padding(.horizontal, DS.Space.md)
+            .background(DS.Color.canvas)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+
+            Text("workoutkit.strength_note")
+                .font(.system(size: 13))
+                .foregroundStyle(DS.Color.ink3)
+            Spacer()
+        }
+        .padding(DS.Space.xl)
+        .workoutPreview(
+            selectedPlan ?? AppleWorkoutBridge.fallbackPlan(range: range),
+            isPresented: $showPreview
+        )
     }
 }

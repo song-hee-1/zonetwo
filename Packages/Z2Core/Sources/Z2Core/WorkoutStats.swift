@@ -5,6 +5,8 @@ public struct WorkoutZoneSummary: Codable, Equatable, Identifiable, Sendable {
     public let startDate: Date
     public let durationSeconds: TimeInterval
     public let distanceMeters: Double
+    public let activeCalories: Double
+    public let workoutKind: WorkoutKind
     public let averageBPM: Double
     public let maxBPM: Double
     public let zoneSeconds: [TimeInterval]
@@ -14,6 +16,8 @@ public struct WorkoutZoneSummary: Codable, Equatable, Identifiable, Sendable {
         startDate: Date,
         durationSeconds: TimeInterval,
         distanceMeters: Double,
+        activeCalories: Double = 0,
+        workoutKind: WorkoutKind = .running,
         averageBPM: Double,
         maxBPM: Double,
         zoneSeconds: [TimeInterval]
@@ -22,9 +26,29 @@ public struct WorkoutZoneSummary: Codable, Equatable, Identifiable, Sendable {
         self.startDate = startDate
         self.durationSeconds = max(0, durationSeconds)
         self.distanceMeters = max(0, distanceMeters)
+        self.activeCalories = max(0, activeCalories)
+        self.workoutKind = workoutKind
         self.averageBPM = max(0, averageBPM)
         self.maxBPM = max(0, maxBPM)
         self.zoneSeconds = zoneSeconds.count == 5 ? zoneSeconds : Array(repeating: 0, count: 5)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, startDate, durationSeconds, distanceMeters, activeCalories, workoutKind, averageBPM, maxBPM, zoneSeconds
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try c.decode(UUID.self, forKey: .id)
+        self.startDate = try c.decode(Date.self, forKey: .startDate)
+        self.durationSeconds = max(0, try c.decode(TimeInterval.self, forKey: .durationSeconds))
+        self.distanceMeters = max(0, try c.decode(Double.self, forKey: .distanceMeters))
+        self.activeCalories = max(0, try c.decodeIfPresent(Double.self, forKey: .activeCalories) ?? 0)
+        self.workoutKind = try c.decodeIfPresent(WorkoutKind.self, forKey: .workoutKind) ?? .running
+        self.averageBPM = max(0, try c.decode(Double.self, forKey: .averageBPM))
+        self.maxBPM = max(0, try c.decode(Double.self, forKey: .maxBPM))
+        let zones = try c.decode([TimeInterval].self, forKey: .zoneSeconds)
+        self.zoneSeconds = zones.count == 5 ? zones : Array(repeating: 0, count: 5)
     }
 
     public var totalMeasuredSeconds: TimeInterval { max(1, zoneSeconds.reduce(0, +)) }
@@ -60,6 +84,8 @@ public enum WorkoutStats {
         startDate: Date,
         endDate: Date,
         distanceMeters: Double,
+        activeCalories: Double = 0,
+        workoutKind: WorkoutKind = .running,
         samples: [HeartRateSample],
         ceilingBPM: Int,
         restingHR: Double = 60.0
@@ -69,8 +95,8 @@ public enum WorkoutStats {
         guard !sorted.isEmpty else {
             return WorkoutZoneSummary(
                 id: workoutID, startDate: startDate, durationSeconds: duration,
-                distanceMeters: distanceMeters, averageBPM: 0, maxBPM: 0,
-                zoneSeconds: Array(repeating: 0, count: 5)
+                distanceMeters: distanceMeters, activeCalories: activeCalories, workoutKind: workoutKind,
+                averageBPM: 0, maxBPM: 0, zoneSeconds: Array(repeating: 0, count: 5)
             )
         }
 
@@ -95,6 +121,8 @@ public enum WorkoutStats {
             startDate: startDate,
             durationSeconds: duration,
             distanceMeters: distanceMeters,
+            activeCalories: activeCalories,
+            workoutKind: workoutKind,
             averageBPM: totalWeight > 0 ? weightedSum / totalWeight : 0,
             maxBPM: maxHR,
             zoneSeconds: buckets
@@ -170,7 +198,7 @@ public final class ZoneSummaryCache {
     private let fileURL: URL
     private var entries: [UUID: WorkoutZoneSummary] = [:]
 
-    public init(directoryURL: URL? = nil, fileName: String = "z2tap_summaries_v1.json") {
+    public init(directoryURL: URL? = nil, fileName: String = "z2tap_summaries_v2.json") {
         let dir = directoryURL ?? FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first!
         self.fileURL = dir.appendingPathComponent(fileName)
         if let data = try? Data(contentsOf: fileURL),

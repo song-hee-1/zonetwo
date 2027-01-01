@@ -1,2 +1,2 @@
-"NSHealthShareUsageDescription" = "나이, 안정시 심박수, 달리기 기록을 읽어 나에게 맞는 Zone 2 심박 상한과 주간 Zone 2 누적 시간을 계산합니다.";
-"NSHealthUpdateUsageDescription" = "Zone 2 러닝 기록을 Apple 건강에 저장해 Apple 피트니스와 연동합니다.";
+"NSHealthShareUsageDescription" = "나이, 안정시 심박수, 운동 기록을 읽어 나에게 맞는 Zone 2 심박 구간과 주간 Zone 2 누적 시간을 계산합니다.";
+"NSHealthUpdateUsageDescription" = "Zone 2 운동 기록과 활동 칼로리를 Apple 건강에 저장해 Apple 피트니스와 연동합니다.";

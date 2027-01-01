@@ -2,6 +2,8 @@ import SwiftUI
 import Z2Core
 
 struct ZoneGuideSheet: View {
+    let ceilingBPM: Int
+    let restingHR: Double
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -12,17 +14,18 @@ struct ZoneGuideSheet: View {
             VStack(spacing: 8) {
                 ForEach(HeartRateZone.allCases) { zone in
                     let isTarget = zone == .zone2
+                    let bpmLabel = ZoneCalculator.bpmRangeLabel(for: zone, ceilingBPM: ceilingBPM, restingHR: restingHR)
                     HStack {
                         HStack(spacing: DS.Space.sm) {
                             Capsule().fill(DS.Color.forZone(zone)).frame(width: 6, height: 18)
                             Text(zone.displayName).font(.system(size: 15, weight: isTarget ? .bold : .medium))
-                            Text(zone.percentageLabel)
-                                .font(.system(size: 13.5, weight: isTarget ? .semibold : .regular).monospacedDigit())
+                            Text("\(bpmLabel) BPM")
+                                .font(.system(size: 13.5, weight: isTarget ? .bold : .medium).monospacedDigit())
                                 .foregroundStyle(isTarget ? DS.Color.zone2iOS : DS.Color.ink3)
                         }
                         Spacer()
                         Text(NSLocalizedString("guide.zone\(zone.rawValue)", comment: ""))
-                            .font(.system(size: 14, weight: isTarget ? .bold : .regular))
+                            .font(.system(size: 13.5, weight: isTarget ? .bold : .regular))
                             .foregroundStyle(isTarget ? DS.Color.ink1 : DS.Color.ink2)
                     }
                     .padding(.horizontal, DS.Space.md).padding(.vertical, 12)
@@ -83,6 +86,8 @@ struct WeeklyGoalSheet: View {
 
 struct RunDetailSheet: View {
     let summary: WorkoutZoneSummary
+    let ceilingBPM: Int
+    let restingHR: Double
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -96,7 +101,7 @@ struct RunDetailSheet: View {
                 .buttonStyle(.plain)
             }
 
-            Text(String(format: NSLocalizedString("run.sub_fmt", comment: ""), Int(summary.durationSeconds / 60), Int(summary.averageBPM.rounded())))
+            Text(formattedSubtitle)
                 .font(DS.Typography.caption).foregroundStyle(DS.Color.ink3)
 
             ZoneStackedBar(summary: summary, height: 14)
@@ -104,11 +109,12 @@ struct RunDetailSheet: View {
             VStack(spacing: 0) {
                 ForEach(HeartRateZone.allCases) { zone in
                     let isTarget = zone == .zone2
+                    let bpmLabel = ZoneCalculator.bpmRangeLabel(for: zone, ceilingBPM: ceilingBPM, restingHR: restingHR)
                     HStack {
                         HStack(spacing: DS.Space.sm) {
                             Circle().fill(DS.Color.forZone(zone)).frame(width: 8, height: 8)
                             Text(zone.displayName).font(.system(size: 15, weight: isTarget ? .bold : .medium)).foregroundStyle(isTarget ? DS.Color.ink1 : DS.Color.ink2)
-                            Text(zone.percentageLabel).font(.system(size: 13).monospacedDigit()).foregroundStyle(isTarget ? DS.Color.zone2iOS : DS.Color.ink3)
+                            Text(bpmLabel).font(.system(size: 13).monospacedDigit()).foregroundStyle(isTarget ? DS.Color.zone2iOS : DS.Color.ink3)
                         }
                         Spacer()
                         Text("\(formatMMSS(summary.seconds(for: zone))) · \(summary.percentage(for: zone))%")
@@ -138,13 +144,27 @@ struct RunDetailSheet: View {
     }
 
     private var formattedTitle: String {
-        let usesMetric = Locale.current.measurementSystem == .metric
-        let distValue = Measurement(value: summary.distanceMeters, unit: UnitLength.meters).converted(to: usesMetric ? .kilometers : .miles).value
-        let dist = String(format: usesMetric ? "%.1f km" : "%.1f mi", distValue)
         let day = Calendar.current.isDateInToday(summary.startDate)
             ? NSLocalizedString("date.today", comment: "")
             : DateFormatter.localizedString(from: summary.startDate, dateStyle: .short, timeStyle: .none)
-        return "\(day) · \(dist)"
+        if summary.workoutKind.usesDistance && summary.distanceMeters >= 100 {
+            let usesMetric = Locale.current.measurementSystem == .metric
+            let distValue = Measurement(value: summary.distanceMeters, unit: UnitLength.meters).converted(to: usesMetric ? .kilometers : .miles).value
+            let dist = String(format: usesMetric ? "%.1f km" : "%.1f mi", distValue)
+            return "\(day) · \(dist)"
+        }
+        let kindName = NSLocalizedString("workout.\(summary.workoutKind.rawValue)", comment: "")
+        return "\(day) · \(kindName)"
+    }
+
+    private var formattedSubtitle: String {
+        let mins = max(1, Int((summary.durationSeconds / 60.0).rounded()))
+        let avg = Int(summary.averageBPM.rounded())
+        let kcal = Int(summary.activeCalories.rounded())
+        if kcal > 0 {
+            return String(format: NSLocalizedString("run.sub_kcal_fmt", comment: ""), mins, kcal, avg)
+        }
+        return String(format: NSLocalizedString("run.sub_fmt", comment: ""), mins, avg)
     }
 
     private func formatMMSS(_ seconds: TimeInterval) -> String {

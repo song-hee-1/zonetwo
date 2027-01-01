@@ -37,6 +37,7 @@ final class AppStore: ObservableObject {
             restingHR = profile.restingHR
             let autoCeiling = ZoneCalculator.ceilingBPM(age: profile.age, restingHR: profile.restingHR)
             updateSettings { s in
+                s.restingHR = profile.restingHR
                 s.autoCalculatedCeilingBPM = autoCeiling
                 if s.ceilingSource == .autoHealth { s.ceilingBPM = autoCeiling }
             }

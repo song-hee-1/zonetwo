@@ -9,6 +9,16 @@ final class Z2CoreTests: XCTestCase {
         XCTAssertEqual(ZoneCalculator.ceilingBPM(age: 55, restingHR: 64), 138)
     }
 
+    func testZone2RangeAndFiveZoneLabels() {
+        let range = ZoneCalculator.zone2Range(ceilingBPM: 152, restingHR: 60)
+        XCTAssertEqual(range, 139...152)
+        XCTAssertEqual(ZoneCalculator.bpmRangeLabel(for: .zone1, ceilingBPM: 152, restingHR: 60), "≤ 138")
+        XCTAssertEqual(ZoneCalculator.bpmRangeLabel(for: .zone2, ceilingBPM: 152, restingHR: 60), "139–152")
+        XCTAssertEqual(ZoneCalculator.bpmRangeLabel(for: .zone3, ceilingBPM: 152, restingHR: 60), "153–165")
+        XCTAssertEqual(ZoneCalculator.bpmRangeLabel(for: .zone4, ceilingBPM: 152, restingHR: 60), "166–178")
+        XCTAssertEqual(ZoneCalculator.bpmRangeLabel(for: .zone5, ceilingBPM: 152, restingHR: 60), "179+")
+    }
+
     func testCeilingAlertEngineHysteresisAndEscalation() {
         let engine = CeilingAlertEngine(policy: .init(
             ceilingBPM: 147, breachHoldSeconds: 10, recoveryHoldSeconds: 5,
@@ -24,7 +34,25 @@ final class Z2CoreTests: XCTestCase {
     }
 
     func testSettingsDictionaryRoundTrip() {
-        let s = Z2Settings(ceilingBPM: 151, ceilingSource: .manual, hapticStrength: .strong, voiceCuesEnabled: false, repeatInterval: .sec30, alertOnlyMode: true, weeklyGoalMinutes: 180)
+        let s = Z2Settings(
+            ceilingBPM: 151,
+            restingHR: 58,
+            ceilingSource: .manual,
+            hapticStrength: .strong,
+            voiceCuesEnabled: false,
+            repeatInterval: .sec30,
+            alertOnlyMode: true,
+            weeklyGoalMinutes: 180,
+            selectedWorkoutKind: .strength
+        )
         XCTAssertEqual(Z2Settings.from(dictionary: s.toDictionary()), s)
+    }
+
+    func testWorkoutKindCycling() {
+        XCTAssertEqual(WorkoutKind.running.nextWatchSelectable(), .strength)
+        XCTAssertEqual(WorkoutKind.strength.nextWatchSelectable(), .walking)
+        XCTAssertEqual(WorkoutKind.cardio.nextWatchSelectable(), .running)
+        XCTAssertFalse(WorkoutKind.strength.usesDistance)
+        XCTAssertTrue(WorkoutKind.running.usesDistance)
     }
 }

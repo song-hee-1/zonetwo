@@ -4,3 +4,9 @@
 "watch.pause" = "Pause";
 "watch.resume" = "Resume";
 "watch.end" = "End";
+"watch.workout.running" = "Run";
+"watch.workout.strength" = "Strength";
+"watch.workout.walking" = "Walk";
+"watch.workout.cycling" = "Cycle";
+"watch.workout.cardio" = "Cardio";
+"watch.workout.other" = "Workout";

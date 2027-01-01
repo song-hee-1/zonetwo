@@ -4,3 +4,9 @@
 "watch.pause" = "일시정지";
 "watch.resume" = "재개";
 "watch.end" = "종료";
+"watch.workout.running" = "러닝";
+"watch.workout.strength" = "근력";
+"watch.workout.walking" = "걷기";
+"watch.workout.cycling" = "사이클";
+"watch.workout.cardio" = "유산소";
+"watch.workout.other" = "운동";

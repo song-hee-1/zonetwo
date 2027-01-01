@@ -1,5 +1,6 @@
 import SwiftUI
 import StoreKit
+import WorkoutKit
 import Z2Core
 
 struct SettingsView: View {
@@ -9,6 +10,7 @@ struct SettingsView: View {
 
     @State private var showAgeSheet = false
     @State private var showTipSheet = false
+    @State private var showAppleWorkoutSheet = false
 
     var body: some View {
         ScrollView {
@@ -20,6 +22,7 @@ struct SettingsView: View {
                     .padding(.top, DS.Space.sm)
 
                 ceilingCard
+                appleWorkoutCard
                 alertOptionsCard
                 supportCard
 
@@ -48,6 +51,11 @@ struct SettingsView: View {
                 .presentationDetents([.height(420)])
                 .presentationCornerRadius(DS.Radius.sheet)
         }
+        .sheet(isPresented: $showAppleWorkoutSheet) {
+            AppleWorkoutExportSheet(range: store.settings.zone2Range, rangeLabel: store.settings.zone2RangeLabel)
+                .presentationDetents([.medium])
+                .presentationCornerRadius(DS.Radius.sheet)
+        }
     }
 
     private var ceilingCard: some View {
@@ -68,6 +76,19 @@ struct SettingsView: View {
                 onIncrement: { store.adjustCeiling(by: 1) }
             )
 
+            HStack(spacing: 6) {
+                Image(systemName: "heart.fill")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(DS.Color.heartLight)
+                Text(String(format: NSLocalizedString("settings.zone2_range_fmt", comment: ""), store.settings.zone2RangeLabel))
+                    .font(.system(size: 13.5, weight: .semibold).monospacedDigit())
+                    .foregroundStyle(DS.Color.zone2iOS)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+            .background(DS.Color.zone2iOS.opacity(0.09))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+
             if store.settings.ceilingSource != .autoHealth {
                 HStack {
                     Text(customSourceText).font(.system(size: 13)).foregroundStyle(DS.Color.ink3)
@@ -85,8 +106,43 @@ struct SettingsView: View {
         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
     }
 
+    private var appleWorkoutCard: some View {
+        Button { showAppleWorkoutSheet = true } label: {
+            HStack(spacing: DS.Space.md) {
+                Image(systemName: "applewatch.radiowaves.left.and.right")
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundStyle(DS.Color.zone2iOS)
+                    .frame(width: 34, height: 34)
+                    .background(DS.Color.zone2iOS.opacity(0.11))
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("settings.apple_workout_title")
+                        .font(DS.Typography.body)
+                        .foregroundStyle(DS.Color.ink1)
+                    Text(String(format: NSLocalizedString("settings.apple_workout_sub_fmt", comment: ""), store.settings.zone2RangeLabel))
+                        .font(DS.Typography.subtext)
+                        .foregroundStyle(DS.Color.ink3)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Color(.systemGray3))
+            }
+            .padding(DS.Space.lg)
+            .background(DS.Color.surface)
+            .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
     private var alertOptionsCard: some View {
         VStack(spacing: 0) {
+            chipRow("settings.workout_title", sub: "settings.workout_sub", chip: NSLocalizedString("workout.\(store.settings.selectedWorkoutKind.rawValue)", comment: "")) {
+                store.updateSettings { $0.selectedWorkoutKind = $0.selectedWorkoutKind.nextWatchSelectable() }
+            }
+            Divider().overlay(DS.Color.hairline)
+
             chipRow("settings.haptic_title", sub: "settings.haptic_sub", chip: NSLocalizedString("haptic.\(store.settings.hapticStrength.rawValue)", comment: "")) {
                 store.updateSettings { $0.hapticStrength = $0.hapticStrength.next() }
             }

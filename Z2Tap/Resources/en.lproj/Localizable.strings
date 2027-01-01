@@ -12,18 +12,18 @@
 "home.weekly_goal_fmt" = "Weekly Goal %dm";
 "home.goal_remaining_fmt" = "%dm left";
 "home.goal_reached" = "Goal reached";
-"home.runs_count_fmt" = "%d runs";
+"home.runs_count_fmt" = "%d workouts";
 "home.avg_ratio_fmt" = "Avg %d%%";
-"home.recent_runs" = "Recent Runs";
+"home.recent_runs" = "Recent Workouts";
 "home.zone2_ratio" = "Zone 2";
-"home.empty_runs" = "Your running workouts from Apple Health will appear here.";
+"home.empty_runs" = "Your workouts from Apple Health will appear here.";
 "unit.min" = "min";
 "unit.hour" = "h";
 "unit.sec_fmt" = "%ds";
 "date.today" = "Today";
 
 /* Zone Guide Sheet */
-"guide.title" = "What is Zone 2?";
+"guide.title" = "Your Zone 2 Range";
 "guide.desc" = "Zone 2 of 5 heart rate zones — an easy, conversational aerobic pace.";
 "guide.zone1" = "Easy walk & recovery";
 "guide.zone2" = "Conversational jog";
@@ -40,13 +40,30 @@
 
 /* Run Detail Sheet */
 "run.sub_fmt" = "%d min · Avg %d BPM";
+"run.sub_kcal_fmt" = "%d min · %d kcal · Avg %d BPM";
 "run.outside_fmt" = "Outside Zone 2: %d%%";
 "run.max_fmt" = "Max %d BPM";
+
+/* Workout Kinds */
+"workout.running" = "Run";
+"workout.strength" = "Strength";
+"workout.walking" = "Walk";
+"workout.cycling" = "Cycle";
+"workout.cardio" = "Cardio";
+"workout.other" = "Workout";
 
 /* Settings */
 "settings.title" = "Settings";
 "settings.ceiling_title" = "Zone 2 Limit";
 "settings.bpm_unit" = "BPM";
+"settings.zone2_range_fmt" = "Your Zone 2 Range · %@ BPM";
+"settings.apple_workout_title" = "Send to Apple Watch Workout";
+"settings.apple_workout_sub_fmt" = "Add %@ BPM alert to Apple's Workout app";
+"settings.workout_title" = "Default Workout";
+"settings.workout_sub" = "Cardio: ceiling alert · Strength: recovery check";
+"workoutkit.title" = "Send to Apple Workout";
+"workoutkit.desc_fmt" = "Add a custom workout with your exact Zone 2 heart rate alert (%@ BPM) straight to Apple Watch's built-in Workout app.";
+"workoutkit.strength_note" = "Note: Strength training doesn't support custom HR alerts in Apple's Workout app—use ZoneTwo's Strength mode on Watch for live HR, calories, and recovery.";
 "settings.reset_auto" = "Reset";
 "settings.source.manual" = "Custom limit";
 "settings.source.age_0" = "20s avg applied";
@@ -63,7 +80,7 @@
 "settings.repeat_title" = "Repeat Alert";
 "settings.repeat_sub" = "While above your limit";
 "settings.alert_only_title" = "Alert Only";
-"settings.alert_only_sub" = "When using another running app";
+"settings.alert_only_sub" = "When using another workout app";
 
 /* Support & Tip Jar */
 "support.review" = "Rate on App Store";

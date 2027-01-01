@@ -28,9 +28,9 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Reads your age, resting heart rate, and running workouts to calculate your Zone 2 heart rate limit and weekly Zone 2 time.</string>
+	<string>Reads your age, resting heart rate, and workouts to calculate your Zone 2 heart rate range and weekly Zone 2 time.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Saves your Zone 2 running workouts to Apple Health so they appear in Apple Fitness.</string>
+	<string>Saves your Zone 2 workouts and active calories to Apple Health so they appear in Apple Fitness.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

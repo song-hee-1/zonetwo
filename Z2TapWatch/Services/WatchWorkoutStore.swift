@@ -1,10 +1,11 @@
 import Foundation
 import HealthKit
 import WatchConnectivity
+import WatchKit
 import Z2Core
 
 /// Single source of truth for the standalone watchOS app.
-/// Manages HKWorkoutSession, WatchConnectivity settings sync, and feeds live HR into `CeilingAlertEngine`.
+/// Manages HKWorkoutSession (running, strength, walking, cycling, cardio), live HR/calories, WatchConnectivity sync, and `CeilingAlertEngine`.
 @MainActor
 final class WatchWorkoutStore: NSObject, ObservableObject {
     @Published private(set) var settings: Z2Settings
@@ -13,6 +14,7 @@ final class WatchWorkoutStore: NSObject, ObservableObject {
     @Published private(set) var currentBPM: Int = 0
     @Published private(set) var currentZone: HeartRateZone = .zone2
     @Published private(set) var elapsedSeconds: TimeInterval = 0
+    @Published private(set) var activeCalories: Int = 0
 
     private let healthStore = HKHealthStore()
     private let alertEngine = CeilingAlertEngine()
@@ -38,16 +40,30 @@ final class WatchWorkoutStore: NSObject, ObservableObject {
         }
     }
 
+    func cycleWorkoutKind() {
+        var next = settings
+        next.selectedWorkoutKind = settings.selectedWorkoutKind.nextWatchSelectable()
+        applySyncedSettings(next)
+        WKInterfaceDevice.current().play(.click)
+    }
+
     func startRun() async {
         guard HKHealthStore.isHealthDataAvailable() else { return }
 
-        let read: Set<HKObjectType> = [HKQuantityType(.heartRate), HKQuantityType(.distanceWalkingRunning)]
-        let share: Set<HKSampleType> = [HKObjectType.workoutType(), HKQuantityType(.heartRate), HKQuantityType(.distanceWalkingRunning)]
+        let read: Set<HKObjectType> = [
+            HKQuantityType(.heartRate),
+            HKQuantityType(.distanceWalkingRunning),
+            HKQuantityType(.activeEnergyBurned)
+        ]
+        let share: Set<HKSampleType> = [
+            HKObjectType.workoutType(),
+            HKQuantityType(.heartRate),
+            HKQuantityType(.distanceWalkingRunning),
+            HKQuantityType(.activeEnergyBurned)
+        ]
         _ = try? await healthStore.requestAuthorization(toShare: share, read: read)
 
-        let config = HKWorkoutConfiguration()
-        config.activityType = .running
-        config.locationType = .outdoor
+        let config = makeWorkoutConfiguration(for: settings.selectedWorkoutKind)
 
         do {
             let workoutSession = try HKWorkoutSession(healthStore: healthStore, configuration: config)
@@ -64,6 +80,7 @@ final class WatchWorkoutStore: NSObject, ObservableObject {
 
             let now = Date()
             elapsedSeconds = 0
+            activeCalories = 0
             currentBPM = 0
             currentZone = .zone2
             isPaused = false
@@ -104,14 +121,49 @@ final class WatchWorkoutStore: NSObject, ObservableObject {
 
     var formattedElapsed: String {
         let total = Int(elapsedSeconds)
+        if total >= 3600 {
+            return String(format: "%d:%02d:%02d", total / 3600, (total % 3600) / 60, total % 60)
+        }
         return String(format: "%02d:%02d", total / 60, total % 60)
+    }
+
+    private func makeWorkoutConfiguration(for kind: WorkoutKind) -> HKWorkoutConfiguration {
+        let config = HKWorkoutConfiguration()
+        switch kind {
+        case .running:
+            config.activityType = .running
+            config.locationType = .outdoor
+        case .strength:
+            config.activityType = .traditionalStrengthTraining
+            config.locationType = .indoor
+        case .walking:
+            config.activityType = .walking
+            config.locationType = .outdoor
+        case .cycling:
+            config.activityType = .cycling
+            config.locationType = .outdoor
+        case .cardio:
+            config.activityType = .mixedCardio
+            config.locationType = .indoor
+        case .other:
+            config.activityType = .other
+            config.locationType = .unknown
+        }
+        return config
     }
 
     private func ingestSample(_ sample: HeartRateSample) {
         currentBPM = Int(sample.bpm.rounded())
         let event = alertEngine.ingest(sample)
         currentZone = alertEngine.currentZone
-        alertPlayer.play(event: event, settings: settings)
+        if settings.selectedWorkoutKind == .strength {
+            // In strength mode, skip high-HR "slow down" alarms during sets and gently confirm Zone 2 recovery between sets.
+            if case .recovered = event {
+                alertPlayer.play(event: event, settings: settings)
+            }
+        } else {
+            alertPlayer.play(event: event, settings: settings)
+        }
     }
 
     private func applySyncedSettings(_ newSettings: Z2Settings) {
@@ -146,13 +198,21 @@ extension WatchWorkoutStore: HKWorkoutSessionDelegate, HKLiveWorkoutBuilderDeleg
 
     nonisolated func workoutBuilder(_ workoutBuilder: HKLiveWorkoutBuilder, didCollectDataOf collectedTypes: Set<HKSampleType>) {
         let hrType = HKQuantityType(.heartRate)
-        guard collectedTypes.contains(hrType),
-              let stats = workoutBuilder.statistics(for: hrType),
-              let qty = stats.mostRecentQuantity() else { return }
+        if collectedTypes.contains(hrType),
+           let stats = workoutBuilder.statistics(for: hrType),
+           let qty = stats.mostRecentQuantity() {
+            let bpm = qty.doubleValue(for: HKUnit.count().unitDivided(by: .minute()))
+            let date = stats.mostRecentQuantityDateInterval()?.end ?? Date()
+            Task { @MainActor in self.ingestSample(HeartRateSample(date: date, bpm: bpm)) }
+        }
 
-        let bpm = qty.doubleValue(for: HKUnit.count().unitDivided(by: .minute()))
-        let date = stats.mostRecentQuantityDateInterval()?.end ?? Date()
-        Task { @MainActor in self.ingestSample(HeartRateSample(date: date, bpm: bpm)) }
+        let energyType = HKQuantityType(.activeEnergyBurned)
+        if collectedTypes.contains(energyType),
+           let stats = workoutBuilder.statistics(for: energyType),
+           let sum = stats.sumQuantity() {
+            let kcal = Int(sum.doubleValue(for: .kilocalorie()).rounded())
+            Task { @MainActor in self.activeCalories = kcal }
+        }
     }
 
     nonisolated func workoutBuilderDidCollectEvent(_ workoutBuilder: HKLiveWorkoutBuilder) {}

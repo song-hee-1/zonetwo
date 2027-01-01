@@ -26,7 +26,7 @@ struct HomeView: View {
                 .pickerStyle(.segmented)
 
                 summaryCard(stats)
-                recentRunsCard
+                recentWorkoutsCard
             }
             .padding(.horizontal, DS.Space.lg)
             .padding(.bottom, DS.Space.xxl)
@@ -34,7 +34,9 @@ struct HomeView: View {
         .background(DS.Color.canvas.ignoresSafeArea())
         .refreshable { await store.refreshWorkouts() }
         .sheet(isPresented: $showZoneGuide) {
-            ZoneGuideSheet().presentationDetents([.medium]).presentationCornerRadius(DS.Radius.sheet)
+            ZoneGuideSheet(ceilingBPM: store.settings.ceilingBPM, restingHR: store.settings.restingHR)
+                .presentationDetents([.medium])
+                .presentationCornerRadius(DS.Radius.sheet)
         }
         .sheet(isPresented: $showGoalSheet) {
             WeeklyGoalSheet(goalMinutes: Binding(
@@ -45,7 +47,13 @@ struct HomeView: View {
             .presentationCornerRadius(DS.Radius.sheet)
         }
         .sheet(item: $selectedRun) { run in
-            RunDetailSheet(summary: run).presentationDetents([.medium]).presentationCornerRadius(DS.Radius.sheet)
+            RunDetailSheet(
+                summary: run,
+                ceilingBPM: store.settings.ceilingBPM,
+                restingHR: store.settings.restingHR
+            )
+            .presentationDetents([.medium])
+            .presentationCornerRadius(DS.Radius.sheet)
         }
     }
 
@@ -55,7 +63,21 @@ struct HomeView: View {
                 Text("home.zone2_total").font(DS.Typography.caption).foregroundStyle(DS.Color.ink3)
                 Spacer()
                 Button { showZoneGuide = true } label: {
-                    Image(systemName: "info.circle").font(.system(size: 18, weight: .medium)).foregroundStyle(DS.Color.ink3)
+                    HStack(spacing: 5) {
+                        Image(systemName: "heart.fill")
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(DS.Color.heartLight)
+                        Text("\(store.settings.zone2RangeLabel) BPM")
+                            .font(.system(size: 13, weight: .bold).monospacedDigit())
+                            .foregroundStyle(DS.Color.zone2iOS)
+                        Image(systemName: "info.circle")
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundStyle(DS.Color.ink3)
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(DS.Color.zone2iOS.opacity(0.10))
+                    .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)
             }
@@ -140,8 +162,8 @@ struct HomeView: View {
         }
     }
 
-    private var recentRunsCard: some View {
-        let runs = Array(store.summaries.prefix(10))
+    private var recentWorkoutsCard: some View {
+        let runs = Array(store.summaries.prefix(12))
         return VStack(alignment: .leading, spacing: DS.Space.sm) {
             HStack {
                 Text("home.recent_runs").font(DS.Typography.caption).foregroundStyle(DS.Color.ink3)
@@ -159,9 +181,13 @@ struct HomeView: View {
                 ForEach(Array(runs.enumerated()), id: \.element.id) { idx, run in
                     Button { selectedRun = run } label: {
                         VStack(spacing: 9) {
-                            HStack(alignment: .firstTextBaseline) {
-                                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                    Text(formatDistance(run.distanceMeters))
+                            HStack(alignment: .center) {
+                                HStack(alignment: .center, spacing: 8) {
+                                    Image(systemName: run.workoutKind.sfSymbol)
+                                        .font(.system(size: 14, weight: .semibold))
+                                        .foregroundStyle(DS.Color.ink3)
+                                        .frame(width: 20)
+                                    Text(formatWorkoutPrimary(run))
                                         .font(.system(size: 16.5, weight: .bold).monospacedDigit()).foregroundStyle(DS.Color.ink1)
                                     Text(formatShortDay(run.startDate))
                                         .font(.system(size: 13.5, weight: .medium)).foregroundStyle(DS.Color.ink3)
@@ -200,10 +226,16 @@ struct HomeView: View {
         }
     }
 
-    private func formatDistance(_ meters: Double) -> String {
-        let usesMetric = Locale.current.measurementSystem == .metric
-        let value = Measurement(value: meters, unit: UnitLength.meters).converted(to: usesMetric ? .kilometers : .miles).value
-        return String(format: usesMetric ? "%.1f km" : "%.1f mi", value)
+    private func formatWorkoutPrimary(_ summary: WorkoutZoneSummary) -> String {
+        if summary.workoutKind.usesDistance && summary.distanceMeters >= 100 {
+            let usesMetric = Locale.current.measurementSystem == .metric
+            let value = Measurement(value: summary.distanceMeters, unit: UnitLength.meters).converted(to: usesMetric ? .kilometers : .miles).value
+            return String(format: usesMetric ? "%.1f km" : "%.1f mi", value)
+        }
+        let kindName = NSLocalizedString("workout.\(summary.workoutKind.rawValue)", comment: "")
+        let mins = max(1, Int((summary.durationSeconds / 60.0).rounded()))
+        let unit = NSLocalizedString("unit.min", comment: "")
+        return "\(kindName) · \(mins)\(unit)"
     }
 
     private func formatShortDay(_ date: Date) -> String {

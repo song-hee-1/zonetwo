@@ -1,3 +1,3 @@
-"NSHealthShareUsageDescription" = "Reads your live heart rate during runs to alert you when you exceed your Zone 2 limit.";
-"NSHealthUpdateUsageDescription" = "Records your Zone 2 run in Apple Health unless Alert Only mode is enabled.";
-"NSLocationWhenInUseUsageDescription" = "Tracks your running route and distance when recording workouts.";
+"NSHealthShareUsageDescription" = "Reads your live heart rate and active energy during workouts to alert you when you exceed your Zone 2 limit.";
+"NSHealthUpdateUsageDescription" = "Records your Zone 2 workout and active calories in Apple Health unless Alert Only mode is enabled.";
+"NSLocationWhenInUseUsageDescription" = "Tracks your outdoor workout route and distance when recording workouts.";
