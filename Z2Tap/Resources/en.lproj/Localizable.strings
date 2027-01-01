@@ -88,14 +88,14 @@
 "support.tip" = "Tip Jar";
 "settings.legal_foot" = "Privacy Policy · v1.0.0";
 "tip.title" = "Tip Jar";
-"tip.desc" = "ZoneTwo is free with no ads. If it helps your runs, feel free to leave a small tip.";
+"tip.desc" = "ZoneTwo is free with no ads. If it helps your workouts, feel free to leave a small tip.";
 "tip.item.espresso" = "☕️ Espresso";
 "tip.item.latte" = "🥛 Latte";
-"tip.item.treat" = "🥐 Post-Run Treat";
+"tip.item.treat" = "🥐 Post-Workout Treat";
 "tip.price.espresso" = "$1.99";
 "tip.price.latte" = "$3.99";
 "tip.price.treat" = "$6.99";
-"tip.thanks_fmt" = "Thanks for the %@! Happy running.";
+"tip.thanks_fmt" = "Thanks for the %@! Happy training.";
 
 /* Age Sheet */
 "age.sheet.title" = "Zone 2 Heart Rate";

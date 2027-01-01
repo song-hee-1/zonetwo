@@ -1,7 +1,9 @@
 #if canImport(SwiftUI)
 import SwiftUI
 
-/// Z2Tap Design System v1.0 Tokens (Shared between iOS & watchOS).
+/// ZoneTwo Design System v1.1 Tokens (Unified across iOS & watchOS).
+/// Visual grammar: 1 hero element per screen, pure neutral canvas (#F5F5F7 iOS / #000000 OLED Watch),
+/// and strictly 2 brand accents: Zone 2 Emerald + Heart Coral.
 public enum DS {
     public enum Color {
         public static let canvas     = SwiftUI.Color(hex: 0xF5F5F7)
@@ -34,6 +36,8 @@ public enum DS {
 
     public enum Typography {
         public static let watchBPM: Font    = .system(size: 68, weight: .bold).monospacedDigit()
+        public static let watchMeta: Font   = .system(size: 12.5, weight: .semibold).monospacedDigit()
+        public static let watchLabel: Font  = .system(size: 13.5, weight: .bold).monospacedDigit()
         public static let iosHero: Font     = .system(size: 46, weight: .heavy).monospacedDigit()
         public static let stepperHero: Font = .system(size: 36, weight: .heavy).monospacedDigit()
         public static let pageTitle: Font   = .system(size: 34, weight: .heavy)
@@ -53,10 +57,11 @@ public enum DS {
     }
 
     public enum Radius {
-        public static let chip: CGFloat    = 10
-        public static let control: CGFloat = 14
-        public static let card: CGFloat    = 22
-        public static let sheet: CGFloat   = 26
+        public static let chip: CGFloat      = 10
+        public static let control: CGFloat   = 14
+        public static let watchTile: CGFloat = 16
+        public static let card: CGFloat      = 22
+        public static let sheet: CGFloat     = 26
     }
 }
 

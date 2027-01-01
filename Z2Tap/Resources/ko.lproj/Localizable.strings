@@ -88,10 +88,10 @@
 "support.tip" = "개발자 응원하기";
 "settings.legal_foot" = "개인정보처리방침 · v1.0.0";
 "tip.title" = "개발자 응원하기";
-"tip.desc" = "광고 없는 무료 앱으로 운영하고 있어요. 러닝에 도움이 되셨다면 가볍게 응원해 주세요.";
+"tip.desc" = "광고 없는 무료 앱으로 운영하고 있어요. 운동에 도움이 되셨다면 가볍게 응원해 주세요.";
 "tip.item.espresso" = "☕️ 아메리카노 한 잔";
 "tip.item.latte" = "🥛 라떼 한 잔";
-"tip.item.treat" = "🥐 러닝 후 간식";
+"tip.item.treat" = "🥐 운동 후 간식";
 "tip.price.espresso" = "₩3,300";
 "tip.price.latte" = "₩6,600";
 "tip.price.treat" = "₩11,000";

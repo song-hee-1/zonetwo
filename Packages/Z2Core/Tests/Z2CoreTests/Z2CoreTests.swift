@@ -51,7 +51,7 @@ final class Z2CoreTests: XCTestCase {
     func testWorkoutKindCycling() {
         XCTAssertEqual(WorkoutKind.running.nextWatchSelectable(), .strength)
         XCTAssertEqual(WorkoutKind.strength.nextWatchSelectable(), .walking)
-        XCTAssertEqual(WorkoutKind.cardio.nextWatchSelectable(), .running)
+        XCTAssertEqual(WorkoutKind.cycling.nextWatchSelectable(), .running)
         XCTAssertFalse(WorkoutKind.strength.usesDistance)
         XCTAssertTrue(WorkoutKind.running.usesDistance)
     }

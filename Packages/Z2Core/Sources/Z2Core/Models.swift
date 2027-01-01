@@ -30,13 +30,13 @@ public enum WorkoutKind: String, CaseIterable, Codable, Identifiable, Sendable {
     public var id: String { rawValue }
 
     public static var watchSelectable: [WorkoutKind] {
-        [.running, .strength, .walking, .cycling, .cardio]
+        [.running, .strength, .walking, .cycling]
     }
 
     public var sfSymbol: String {
         switch self {
         case .running:  return "figure.run"
-        case .strength: return "dumbbell.fill"
+        case .strength: return "figure.strengthtraining.traditional"
         case .walking:  return "figure.walk"
         case .cycling:  return "figure.outdoor.cycle"
         case .cardio:   return "figure.mixed.cardio"

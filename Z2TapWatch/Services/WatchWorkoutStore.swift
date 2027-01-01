@@ -40,12 +40,28 @@ final class WatchWorkoutStore: NSObject, ObservableObject {
         }
     }
 
-    func cycleWorkoutKind() {
+    func selectWorkoutKind(_ kind: WorkoutKind) {
+        guard settings.selectedWorkoutKind != kind else { return }
         var next = settings
-        next.selectedWorkoutKind = settings.selectedWorkoutKind.nextWatchSelectable()
+        next.selectedWorkoutKind = kind
         applySyncedSettings(next)
         WKInterfaceDevice.current().play(.click)
     }
+
+    func cycleWorkoutKind() {
+        selectWorkoutKind(settings.selectedWorkoutKind.nextWatchSelectable())
+    }
+
+    #if DEBUG
+    func applyDebugPreviewState() {
+        isRunning = true
+        isPaused = false
+        currentBPM = 142
+        currentZone = .zone2
+        elapsedSeconds = 12 * 60 + 34
+        activeCalories = 185
+    }
+    #endif
 
     func startRun() async {
         guard HKHealthStore.isHealthDataAvailable() else { return }
